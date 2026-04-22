@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0b3d36" />
+<title>Palnadu Voice — Your Voice to Parliament</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Manrope:wght@300;400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg-0: #07161a; --bg-1: #0b2329; --bg-2: #0f2f37;
+  --bg-card: #0d2a31; --bg-card-2: #11353e;
+  --line: rgba(255,255,255,.06); --line-2: rgba(255,255,255,.12);
+  --text: #ecf6f4; --text-dim: #9fb4b2; --text-soft: #cfe0dd;
+  --gold: #e8c265; --gold-2: #f3d684; --gold-deep: #a8822f;
+  --teal: #2fb8a0; --teal-2: #3fd3b7; --teal-soft: #1f6f62;
+  --danger: #ff6b6b; --ok: #4ade80;
+  --radius-lg: 22px; --radius-md: 16px;
+  --shadow-1: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 24px rgba(0,0,0,.35);
+  --shadow-2: 0 20px 60px rgba(0,0,0,.5);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-te: 'Noto Sans Telugu', sans-serif;
+  --nav-h: 78px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-body); background: var(--bg-0); color: var(--text);
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  background-image:
+    radial-gradient(1200px 600px at -10% -10%, rgba(47,184,160,.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(232,194,101,.10), transparent 60%),
+    linear-gradient(180deg, #07161a 0%, #050f12 100%);
+  background-attachment: fixed;
+}
+.te { font-family: var(--font-te); letter-spacing: 0; }
+.app {
+  min-height: 100vh; max-width: 560px; margin: 0 auto; position: relative;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+}
+
+/* TOP BAR */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 14px 14px;
+  background: linear-gradient(180deg, rgba(7,22,26,.95), rgba(7,22,26,.7));
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.brand-avatar {
+  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--teal-soft));
+  display: grid; place-items: center; color: #0b2329;
+  box-shadow: 0 0 0 2px rgba(232,194,101,.5); overflow: hidden;
+}
+.brand-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.brand-text { min-width: 0; }
+.brand-title { font-family: var(--font-display); font-weight: 800; font-size: 16px; }
+.brand-sub { font-size: 10px; color: var(--text-dim); }
+.top-actions { display: flex; align-items: center; gap: 6px; }
+.lang-btn {
+  padding: 7px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--line-2);
+  color: var(--text); font-family: inherit; font-weight: 700; font-size: 11px;
+  letter-spacing: .08em; cursor: pointer; min-width: 44px; transition: all .2s;
+}
+.lang-btn:active { transform: scale(.95); }
+.lang-btn.te-active {
+  background: linear-gradient(135deg, var(--teal-2), var(--teal-soft));
+  color: #fff; border-color: transparent;
+}
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255,255,255,.04); border: 1px solid var(--line);
+  color: var(--text); display: grid; place-items: center; cursor: pointer;
+  position: relative; transition: transform .15s ease, background .2s;
+}
+.icon-btn:active { transform: scale(.95); }
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn .dot {
+  position: absolute; top: 8px; right: 9px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 0 2px var(--bg-0), 0 0 10px var(--gold);
+}
+.join-btn {
+  padding: 8px 14px; border-radius: 999px; border: 0;
+  font-family: var(--font-body); font-weight: 700; font-size: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #1a1206; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(232,194,101,.25);
+}
+.join-btn:active { transform: scale(.97); }
+
+/* VIEWS */
+.main { padding: 18px 16px 24px; }
+.view { display: none; animation: fadeSlide .35s ease both; }
+.view.active { display: block; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.view-head { margin-bottom: 14px; }
+.view-head h2 { font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+.muted { color: var(--text-dim); font-size: 13px; margin-top: 2px; }
+
+/* HOME */
+.greet { margin-bottom: 16px; }
+.greet-hello { font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+.wheat { filter: drop-shadow(0 0 8px rgba(232,194,101,.4)); }
+.greet-title {
+  font-family: var(--font-display); font-weight: 800; font-size: 30px;
+  line-height: 1.05; letter-spacing: -.025em;
+}
+.greet-title .accent {
+  background: linear-gradient(135deg, var(--gold-2), var(--gold-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic;
+}
+.greet-sub { color: var(--text-dim); font-size: 12px; margin-top: 6px; }
+
+/* MP CARD */
+.mp-card {
+  margin-top: 18px; padding: 18px; border-radius: var(--radius-lg);
+  background:
+    radial-gradient(600px 200px at 100% 0%, rgba(232,194,101,.12), transparent 60%),
+    linear-gradient(160deg, var(--bg-card-2), var(--bg-card));
+  border: 1px solid var(--line); box-shadow: var(--shadow-1);
+  display: flex; gap: 14px; align-items: center;
+}
+.mp-photo {
+  width: 72px; height: 72px; flex: 0 0 72px; border-radius: 50%;
+  background: linear-gradient(135deg, #1a4a54, #0b2329);
+  display: grid; place-items: center; color: var(--gold-2);
+  box-shadow: 0 0 0 2px var(--gold), 0 8px 18px rgba(0,0,0,.4);
+  overflow: hidden; padding: 0;
+}
+.mp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mp-photo svg { width: 38px; height: 38px; }
+.mp-right { min-width: 0; flex: 1; }
+.mp-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.mp-name-te { font-size: 13px; color: var(--gold-2); margin-top: 1px; }
+.mp-meta { font-size: 11px; color: var(--text-dim); margin-top: 3px; }
+.mp-cta {
+  margin-top: 10px; padding: 9px 14px; border: 0; border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: #1a1206; font-weight: 700; font-size: 13px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  box-shadow: 0 6px 18px rgba(232,194,101,.25);
+}
+.mp-cta:active { transform: scale(.97); }
+
+/* STATS */
+.stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 18px; }
+.stat {
+  padding: 14px 10px; border-radius: var(--radius-md);
+  background: linear-gradient(160deg, rgba(47,184,160,.08), rgba(15,47,55,.6));
+  border: 1px solid var(--line);
+}
+.stat-num { font-family: var(--font-display); font-size: 22px; font-weight: 800; }
+.stat-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin-top: 3px; }
+
+.section-head { margin-top: 24px; margin-bottom: 10px; }
+.eyebrow { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--text-dim); }
+
+/* EXPLORE GRID */
+.explore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile {
+  position: relative; border: 1px solid var(--line); border-radius: var(--radius-md);
+  padding: 16px; min-height: 110px; text-align: left; cursor: pointer; color: var(--text);
+  overflow: hidden; transition: transform .15s ease; font-family: inherit;
+}
+.tile:active { transform: scale(.98); }
+.tile-weather { background: linear-gradient(150deg, #1e6fa8, #0b3d6b); }
+.tile-health  { background: linear-gradient(150deg, #c24d4d, #6b1f1f); }
+.tile-news    { background: linear-gradient(150deg, #2fb8a0, #1f6f62); }
+.tile-schemes { background: linear-gradient(150deg, #d9a84a, #8a5f1a); }
+.tile-meeting { background: linear-gradient(150deg, #9b5fb5, #4d2960); }
+.tile-mp      { background: linear-gradient(150deg, #2c4b73, #12263f); }
+.tile-market  { background: linear-gradient(150deg, #5fa563, #1f5524); }
+.tile-ico { font-size: 28px; }
+.tile-title { font-family: var(--font-display); font-weight: 700; font-size: 17px; margin-top: 6px; }
+.tile-sub { font-size: 11px; opacity: .85; margin-top: 2px; }
+.footer-pad { height: 20px; }
+
+/* WEATHER */
+.weather-card {
+  margin-top: 6px; padding: 20px; border-radius: var(--radius-lg);
+  background:
+    radial-gradient(500px 200px at 100% 0%, rgba(232,194,101,.14), transparent 60%),
+    linear-gradient(160deg, #1e6fa8, #0b3d6b);
+  border: 1px solid var(--line); min-height: 170px; color: #fff;
+  box-shadow: var(--shadow-1);
+}
+.weather-loading, .news-loading { color: rgba(255,255,255,.8); font-size: 14px; padding: 20px 0; text-align: center; }
+.w-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.w-city { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.w-cond { font-size: 12px; opacity: .85; margin-top: 2px; }
+.w-icon { font-size: 48px; line-height: 1; }
+.w-temp { font-family: var(--font-display); font-size: 64px; font-weight: 800; letter-spacing: -.04em; margin-top: 8px; line-height: 1; }
+.w-temp sup { font-size: 24px; vertical-align: super; opacity: .8; }
+.w-meta { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); }
+.w-meta-item .k { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+.w-meta-item .v { font-weight: 700; font-size: 15px; margin-top: 2px; }
+.w-error { color: #ffd3d3; font-size: 13px; padding: 14px; line-height: 1.6;
+  background: rgba(255,107,107,.1); border-radius: 12px; border: 1px solid rgba(255,107,107,.3); }
+.weather-search { display: flex; gap: 8px; margin-top: 14px; }
+.weather-search input {
+  flex: 1; padding: 12px 14px; border: 1px solid var(--line);
+  background: var(--bg-1); color: var(--text); border-radius: 12px;
+  font-family: inherit; font-size: 14px; outline: none;
+}
+.weather-search input:focus { border-color: var(--teal); }
+.weather-search button {
+  padding: 0 16px; border: 0; border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal-2), var(--teal-soft));
+  color: #fff; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.retry-btn { background: rgba(255,255,255,.08) !important; color: var(--text) !important; border: 1px solid var(--line-2) !important; }
+.advice-card {
+  margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-md);
+  background: linear-gradient(160deg, rgba(47,184,160,.1), rgba(15,47,55,.6));
+  border: 1px solid var(--line); font-size: 13px; color: var(--text-soft); display: none;
+}
+.advice-card.show { display: block; }
+.advice-card strong { color: var(--teal-2); font-weight: 700; }
+
+/* NEWS */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg-1); color: var(--text-dim);
+  font-family: inherit; font-weight: 600; font-size: 12px; cursor: pointer;
+  white-space: nowrap; transition: all .2s;
+}
+.chip.active { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #1a1206; border-color: transparent; }
+.news-list { display: flex; flex-direction: column; gap: 10px; }
+.news-card {
+  padding: 14px; border-radius: var(--radius-md);
+  background: var(--bg-card); border: 1px solid var(--line);
+  display: block; color: inherit; text-decoration: none;
+}
+.news-card:active { transform: scale(.99); }
+.news-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.3; }
+.news-meta { font-size: 11px; color: var(--text-dim); margin-top: 6px; display: flex; gap: 8px; align-items: center; }
+.news-source { color: var(--teal-2); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
+.news-snippet { font-size: 12px; color: var(--text-soft); margin-top: 6px; line-height: 1.4; }
+.news-error {
+  padding: 14px; border-radius: var(--radius-md);
+  border: 1px dashed rgba(255,107,107,.3);
+  background: rgba(255,107,107,.06); color: #ffd3d3; font-size: 13px;
+}
+
+/* SCHEMES */
+.schemes-list { display: flex; flex-direction: column; gap: 12px; }
+.scheme-card { padding: 16px; border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--line); }
+.scheme-head { display: flex; gap: 12px; align-items: center; }
+.scheme-badge {
+  width: 44px; height: 44px; flex: 0 0 44px; border-radius: 12px;
+  display: grid; place-items: center; font-size: 22px;
+  background: linear-gradient(135deg, rgba(232,194,101,.18), rgba(232,194,101,.05));
+  border: 1px solid rgba(232,194,101,.25);
+}
+.scheme-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.scheme-desc { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-height: 1.5; }
+.scheme-actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn-outline, .btn-solid {
+  padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 12px;
+  cursor: pointer; font-family: inherit; border: 1px solid var(--teal); flex: 1; text-align: center;
+}
+.btn-outline { background: transparent; color: var(--teal-2); }
+.btn-solid {
+  background: linear-gradient(135deg, var(--teal-2), var(--teal-soft));
+  color: #fff; border-color: transparent; text-decoration: none; display: inline-block;
+}
+
+/* MODAL */
+.modal { position: fixed; inset: 0; background: rgba(3,10,12,.78); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
+.modal.show { display: flex; }
+.modal-card {
+  width: 100%; max-width: 560px; background: var(--bg-1);
+  border-top-left-radius: 24px; border-top-right-radius: 24px;
+  border: 1px solid var(--line); border-bottom: 0;
+  max-height: 85vh; overflow-y: auto; animation: slideUp .3s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: none; } }
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 18px; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: var(--bg-1);
+}
+.modal-title { font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+.modal-body { padding: 18px; }
+
+/* FORMS */
+.form-row { margin-bottom: 14px; }
+.form-row label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--text-dim); margin-bottom: 6px;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.form-row input, .form-row select, .form-row textarea {
+  width: 100%; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg-2);
+  color: var(--text); font-family: inherit; font-size: 14px;
+  outline: none; resize: vertical;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--teal); }
+.elig-result { margin-top: 10px; padding: 12px 14px; border-radius: 12px; font-size: 13px; border: 1px solid; display: none; }
+.elig-result.show { display: block; }
+.elig-result.ok { background: rgba(74,222,128,.08); border-color: rgba(74,222,128,.3); color: #c6ffd8; }
+.elig-result.no { background: rgba(255,107,107,.08); border-color: rgba(255,107,107,.3); color: #ffd3d3; }
+
+/* SUBTABS */
+.subtabs {
+  display: flex; gap: 6px; padding: 4px;
+  background: var(--bg-1); border: 1px solid var(--line);
+  border-radius: 999px; margin-bottom: 14px;
+}
+.subtab {
+  flex: 1; padding: 9px 10px; border-radius: 999px;
+  background: transparent; border: 0; color: var(--text-dim);
+  font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer;
+}
+.subtab.active { background: linear-gradient(135deg, var(--teal-2), var(--teal-soft)); color: #fff; }
+.subpanel { display: none; }
+.subpanel.active { display: block; animation: fadeSlide .3s ease both; }
+.sub-sec { margin-bottom: 18px; }
+.sub-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--gold-2); }
+
+/* HEALTH SERVICES */
+.emergency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.emergency-card {
+  padding: 14px; border-radius: var(--radius-md);
+  border: 1px solid rgba(255,107,107,.25);
+  background: linear-gradient(160deg, rgba(255,107,107,.12), rgba(255,107,107,.04));
+  text-decoration: none; color: inherit; display: block;
+}
+.emergency-card:active { transform: scale(.98); }
+.emergency-ico { font-size: 24px; }
+.emergency-name { font-family: var(--font-display); font-weight: 700; font-size: 13px; margin-top: 4px; }
+.emergency-num { font-weight: 800; font-size: 18px; color: #ffd3d3; margin-top: 4px; }
+.hospital-list { display: flex; flex-direction: column; gap: 10px; }
+.hospital-card { padding: 14px; border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--line); }
+.hospital-name { font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+.hospital-addr { font-size: 12px; color: var(--text-dim); margin-top: 4px; line-height: 1.4; }
+.hospital-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.hospital-tag {
+  font-size: 10px; padding: 4px 8px; border-radius: 999px;
+  background: rgba(47,184,160,.12); color: var(--teal-2);
+  border: 1px solid rgba(47,184,160,.25); font-weight: 600;
+}
+.hospital-call {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, var(--teal-2), var(--teal-soft));
+  padding: 7px 12px; border-radius: 999px; text-decoration: none;
+}
+.hospital-doctors { font-size: 12px; color: var(--text-soft); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); line-height: 1.5; }
+.aarogya-card {
+  padding: 16px; border-radius: var(--radius-md);
+  background: linear-gradient(160deg, rgba(232,194,101,.12), rgba(232,194,101,.03));
+  border: 1px solid rgba(232,194,101,.25);
+  font-size: 13px; color: var(--text-soft); line-height: 1.55;
+}
+.aarogya-card strong { color: var(--gold-2); }
+.aarogya-card a { display: inline-block; margin-top: 10px; color: var(--gold-2); font-weight: 700; text-decoration: underline; font-size: 12px; }
+
+/* HEALTH TIPS */
+.health-grid { display: flex; flex-direction: column; gap: 12px; }
+.health-card {
+  padding: 16px; border-radius: var(--radius-md);
+  background: var(--bg-card); border: 1px solid var(--line);
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.health-ico {
+  width: 48px; height: 48px; flex: 0 0 48px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 24px;
+  background: linear-gradient(135deg, rgba(47,184,160,.18), rgba(47,184,160,.05));
+  border: 1px solid rgba(47,184,160,.25);
+}
+.health-title { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.health-desc { font-size: 13px; color: var(--text-soft); margin-top: 6px; line-height: 1.5; }
+
+/* MEETING */
+.mic-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.mic-row-hint { font-size: 11px; color: var(--text-dim); }
+.mic-btn.small {
+  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: linear-gradient(135deg, #2c4b5a, #16303a);
+  color: #fff; display: grid; place-items: center; cursor: pointer;
+}
+.mic-btn.small svg { width: 16px; height: 16px; }
+.mic-btn.small.active {
+  background: linear-gradient(135deg, var(--danger), #a53838);
+  animation: pulse 1.2s infinite;
+}
+.meeting-actions { display: flex; gap: 10px; margin-top: 16px; }
+.meeting-success {
+  display: none; margin-top: 14px; padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.3);
+  color: #c6ffd8; font-size: 13px; line-height: 1.5;
+}
+.meeting-success.show { display: block; }
+
+/* MP ACTIVITY */
+.activity-list { display: flex; flex-direction: column; gap: 10px; }
+.activity-card {
+  padding: 14px; border-radius: var(--radius-md);
+  background: var(--bg-card); border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+}
+.activity-badge {
+  display: inline-block; font-size: 10px; letter-spacing: .12em;
+  text-transform: uppercase; font-weight: 700; padding: 3px 8px;
+  border-radius: 4px; background: rgba(232,194,101,.15); color: var(--gold-2); margin-bottom: 6px;
+}
+.activity-badge.agri { background: rgba(47,184,160,.15); color: var(--teal-2); }
+.activity-badge.women { background: rgba(199,107,184,.15); color: #e6a2de; }
+.activity-badge.infra { background: rgba(100,149,237,.15); color: #9fc2ff; }
+.activity-title { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 1.3; }
+.activity-desc { font-size: 13px; color: var(--text-soft); margin-top: 6px; line-height: 1.5; }
+.activity-date { font-size: 11px; color: var(--text-dim); margin-top: 8px; }
+
+/* MARKETPLACE */
+.market-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+.market-tabs .subtab { flex: 1; }
+.market-list { display: flex; flex-direction: column; gap: 10px; }
+.market-card {
+  padding: 14px; border-radius: var(--radius-md);
+  background: var(--bg-card); border: 1px solid var(--line);
+  display: flex; gap: 12px;
+}
+.market-icon {
+  width: 56px; height: 56px; flex: 0 0 56px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 30px;
+  background: linear-gradient(135deg, rgba(95,165,99,.2), rgba(95,165,99,.05));
+  border: 1px solid rgba(95,165,99,.3);
+}
+.market-info { flex: 1; min-width: 0; }
+.market-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+.market-meta { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+.market-price { font-weight: 800; color: var(--teal-2); font-size: 15px; margin-top: 6px; }
+.market-tag { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; background: rgba(95,165,99,.15); color: #a4d8a7; margin-left: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.market-tag.buy { background: rgba(232,194,101,.15); color: var(--gold-2); }
+.market-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; justify-content: center; }
+.market-call {
+  font-size: 11px; padding: 6px 10px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--teal-2), var(--teal-soft));
+  color: #fff; text-decoration: none; font-weight: 700;
+  display: inline-block; white-space: nowrap;
+}
+.market-add {
+  width: 100%; margin-top: 14px; padding: 14px;
+  border-radius: var(--radius-md); border: 1px dashed rgba(95,165,99,.4);
+  background: rgba(95,165,99,.06); color: #a4d8a7;
+  font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
+}
+
+/* AI / CHAT */
+.ai-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.chat {
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 300px; max-height: calc(100vh - 280px);
+  overflow-y: auto; padding: 6px 2px 10px;
+}
+.msg {
+  max-width: 85%; padding: 11px 14px; border-radius: 16px;
+  font-size: 14px; line-height: 1.5; word-wrap: break-word;
+  white-space: pre-wrap; animation: msgIn .25s ease;
+}
+@keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.msg.me { align-self: flex-end; background: linear-gradient(135deg, var(--teal-2), var(--teal-soft)); color: #fff; border-bottom-right-radius: 4px; }
+.msg.ai { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--line); color: var(--text); border-bottom-left-radius: 4px; }
+.msg.sys { align-self: center; background: transparent; color: var(--text-dim); font-size: 12px; font-style: italic; padding: 4px 10px; }
+.msg.err { align-self: stretch; background: rgba(255,107,107,.08); border: 1px solid rgba(255,107,107,.3); color: #ffd3d3; font-size: 12px; }
+.msg.ai.typing { color: var(--text-dim); font-style: italic; }
+.msg .speak-btn {
+  margin-top: 8px; padding: 4px 10px; font-size: 11px;
+  border-radius: 999px; border: 1px solid var(--line-2);
+  background: rgba(255,255,255,.04); color: var(--text-dim);
+  cursor: pointer; font-family: inherit;
+}
+.msg .speak-btn:hover { background: rgba(255,255,255,.08); color: var(--text); }
+.chat-input {
+  display: flex; gap: 8px; padding: 10px 0 6px;
+  align-items: center; border-top: 1px solid var(--line);
+}
+.chat-input input {
+  flex: 1; padding: 12px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg-1);
+  color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+}
+.chat-input input:focus { border-color: var(--teal); }
+.mic-btn, .send-btn {
+  width: 44px; height: 44px; flex: 0 0 44px;
+  border-radius: 50%; border: 0;
+  display: grid; place-items: center; cursor: pointer; color: #fff;
+}
+.mic-btn { background: linear-gradient(135deg, #2c4b5a, #16303a); border: 1px solid var(--line-2); }
+.mic-btn.active { background: linear-gradient(135deg, var(--danger), #a53838); animation: pulse 1.2s infinite; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,107,.6); }
+  50%      { box-shadow: 0 0 0 10px rgba(255,107,107,0); }
+}
+.send-btn { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #1a1206; }
+.mic-btn svg, .send-btn svg { width: 18px; height: 18px; }
+.mic-btn:active, .send-btn:active { transform: scale(.92); }
+.voice-hint { font-size: 11px; color: var(--text-dim); text-align: center; margin-top: 4px; min-height: 14px; }
+
+/* FAB */
+.fab-ai {
+  position: fixed; right: 18px;
+  bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));
+  width: 58px; height: 58px; border-radius: 50%; border: 0;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold-deep));
+  color: #1a1206; font-size: 24px; cursor: pointer;
+  box-shadow: 0 10px 28px rgba(232,194,101,.45), 0 0 0 3px rgba(232,194,101,.15);
+  display: grid; place-items: center; z-index: 45;
+}
+.fab-ai:active { transform: scale(.94); }
+.fab-spark { position: relative; z-index: 2; }
+.fab-pulse { position: absolute; inset: -4px; border-radius: 50%; background: rgba(232,194,101,.4); animation: fabPulse 2s infinite; z-index: 1; }
+@keyframes fabPulse {
+  0% { transform: scale(1); opacity: .6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.fab-ai.hidden { display: none; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  max-width: 560px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(7,22,26,.88), rgba(7,22,26,.98));
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line); z-index: 40;
+}
+.nav-item {
+  background: transparent; border: 0; color: var(--text-dim);
+  padding: 6px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  cursor: pointer; font-family: inherit; position: relative;
+}
+.nav-ico { font-size: 20px; line-height: 1; filter: grayscale(.2) opacity(.7); transition: all .2s; }
+.nav-lbl { font-size: 10px; font-weight: 600; letter-spacing: .04em; }
+.nav-item.active { color: var(--gold-2); }
+.nav-item.active .nav-ico { filter: none; transform: translateY(-1px); }
+.nav-item.active::before {
+  content: ''; position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%); width: 28px; height: 2px;
+  background: var(--gold); border-radius: 0 0 4px 4px;
+  box-shadow: 0 0 10px var(--gold);
+}
+.nav-center .nav-ico {
+  background: linear-gradient(135deg, var(--gold-2), var(--gold-deep));
+  color: #1a1206; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 18px;
+  margin-top: -10px; margin-bottom: -4px;
+  box-shadow: 0 6px 18px rgba(232,194,101,.3);
+  filter: none !important;
+}
+.nav-center.active::before { display: none; }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));
+  left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--bg-card-2); border: 1px solid var(--line-2);
+  color: var(--text); padding: 10px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none;
+  transition: all .3s ease; z-index: 200;
+  box-shadow: var(--shadow-2); max-width: 90%; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.chat::-webkit-scrollbar, .modal-card::-webkit-scrollbar { width: 6px; }
+.chat::-webkit-scrollbar-thumb, .modal-card::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
+
+@media (max-width: 380px) {
+  .greet-title { font-size: 26px; }
+  .w-temp { font-size: 54px; }
+  .mp-photo { width: 64px; height: 64px; flex: 0 0 64px; }
+  .brand-title { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-avatar" aria-hidden="true"><img src="data:image/jpeg;base64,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" alt="MP" /></div>
+      <div class="brand-text">
+        <div class="brand-title" data-i18n="app.title">Palnadu Voice</div>
+        <div class="brand-sub"><span class="te">పల్నాడు వాయిస్</span> · <span data-i18n="app.location">Narasaraopet</span></div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="lang-btn" id="btnLang" aria-label="Language">తె</button>
+      <button class="icon-btn" id="btnNotif" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="dot"></span>
+      </button>
+      <button class="join-btn" id="btnJoin" data-i18n="app.join">Join Free</button>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- HOME -->
+    <section class="view active" id="view-home" data-view="home">
+      <div class="greet">
+        <div class="greet-hello"><span data-i18n="home.hello">Good day, Palnadu</span> <span class="wheat">🌾</span></div>
+        <h1 class="greet-title"><span data-i18n="home.title1">Your Voice to</span> <span class="accent" data-i18n="home.title2">Parliament</span></h1>
+        <div class="greet-sub te">ప్రజల గళం · ప్రజల శక్తి</div>
+      </div>
+      <div class="mp-card">
+        <div class="mp-photo"><img src="data:image/jpeg;base64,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" alt="Shri Krishna Devarayalu" /></div>
+        <div class="mp-right">
+          <div class="mp-name">Shri Krishna Devarayalu</div>
+          <div class="mp-name-te te">శ్రీ కృష్ణ దేవరాయలు</div>
+          <div class="mp-meta">MP · Narasaraopet · TDP · 18th Lok Sabha</div>
+          <button class="mp-cta" id="btnSendVoice"><span>🎙️</span> <span data-i18n="home.sendVoice">Send Your Voice</span></button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" data-count="12847">0</div><div class="stat-label" data-i18n="home.farmers">Farmers</div></div>
+        <div class="stat"><div class="stat-num" data-count="3291">0</div><div class="stat-label" data-i18n="home.messages">Messages</div></div>
+        <div class="stat"><div class="stat-num" data-count="847">0</div><div class="stat-label" data-i18n="home.resolved">Resolved</div></div>
+      </div>
+      <div class="section-head"><span class="eyebrow" data-i18n="home.explore">Explore Platform</span></div>
+      <div class="explore-grid">
+        <button class="tile tile-weather" data-goto="weather"><div class="tile-ico">☀️</div><div class="tile-title" data-i18n="nav.weather">Weather</div><div class="tile-sub" data-i18n="home.tileWeather">Live forecast</div></button>
+        <button class="tile tile-market" data-goto="market"><div class="tile-ico">🌽</div><div class="tile-title" data-i18n="nav.market">Marketplace</div><div class="tile-sub" data-i18n="home.tileMarket">Buy & sell crops</div></button>
+        <button class="tile tile-news" data-goto="news"><div class="tile-ico">📰</div><div class="tile-title" data-i18n="nav.news">News</div><div class="tile-sub" data-i18n="home.tileNews">Farming & politics</div></button>
+        <button class="tile tile-schemes" data-goto="schemes"><div class="tile-ico">🎯</div><div class="tile-title" data-i18n="nav.schemes">Schemes</div><div class="tile-sub" data-i18n="home.tileSchemes">Govt benefits</div></button>
+        <button class="tile tile-meeting" data-goto="meeting"><div class="tile-ico">📋</div><div class="tile-title" data-i18n="nav.meeting">Meeting</div><div class="tile-sub" data-i18n="home.tileMeeting">Request MP meeting</div></button>
+        <button class="tile tile-mp" data-goto="mp"><div class="tile-ico">🏛️</div><div class="tile-title" data-i18n="nav.mp">MP Activity</div><div class="tile-sub" data-i18n="home.tileMp">Parliament updates</div></button>
+        <button class="tile tile-health" data-goto="health"><div class="tile-ico">🏥</div><div class="tile-title" data-i18n="nav.health">Health</div><div class="tile-sub" data-i18n="home.tileHealth">Hospitals & tips</div></button>
+      </div>
+      <div class="footer-pad"></div>
+    </section>
+
+    <!-- WEATHER -->
+    <section class="view" id="view-weather" data-view="weather">
+      <div class="view-head">
+        <h2 data-i18n="weather.title">Weather</h2>
+        <p class="muted" data-i18n="weather.sub">Live conditions for Narasaraopet, Palnadu</p>
+      </div>
+      <div class="weather-card" id="weatherCard"><div class="weather-loading" data-i18n="weather.loading">Loading weather…</div></div>
+      <div class="weather-search">
+        <input id="weatherCity" type="text" placeholder="Try another city…" autocomplete="off" />
+        <button id="btnWeatherGo" data-i18n="weather.go">Go</button>
+        <button id="btnWeatherRetry" class="retry-btn" data-i18n="weather.retry">Retry</button>
+      </div>
+      <div class="advice-card" id="weatherAdvice"></div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="view" id="view-news" data-view="news">
+      <div class="view-head"><h2 data-i18n="news.title">News</h2><p class="muted" data-i18n="news.sub">Updated headlines across categories</p></div>
+      <div class="chips" id="newsChips">
+        <button class="chip active" data-cat="farming" data-i18n="news.cat.farming">Farming</button>
+        <button class="chip" data-cat="palnadu" data-i18n="news.cat.palnadu">Palnadu</button>
+        <button class="chip" data-cat="andhra" data-i18n="news.cat.andhra">Andhra</button>
+        <button class="chip" data-cat="national" data-i18n="news.cat.national">National</button>
+      </div>
+      <div class="news-list" id="newsList"><div class="news-loading" data-i18n="news.loading">Loading headlines…</div></div>
+    </section>
+
+    <!-- SCHEMES -->
+    <section class="view" id="view-schemes" data-view="schemes">
+      <div class="view-head"><h2 data-i18n="schemes.title">Government Schemes</h2><p class="muted" data-i18n="schemes.sub">Check eligibility & apply via official portals</p></div>
+      <div class="schemes-list" id="schemesList"></div>
+      <div class="modal" id="eligModal" aria-hidden="true">
+        <div class="modal-card">
+          <div class="modal-head">
+            <div class="modal-title" id="eligTitle">Eligibility Check</div>
+            <button class="icon-btn" id="btnCloseElig" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="modal-body" id="eligBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEALTH -->
+    <section class="view" id="view-health" data-view="health">
+      <div class="view-head"><h2 data-i18n="health.title">Health</h2><p class="muted" data-i18n="health.sub">Hospitals, doctors, emergency numbers & tips</p></div>
+      <div class="subtabs" id="healthTabs">
+        <button class="subtab active" data-sub="services" data-i18n="health.tab.services">Services</button>
+        <button class="subtab" data-sub="tips" data-i18n="health.tab.tips">Health Tips</button>
+      </div>
+      <div class="subpanel active" id="sub-services">
+        <div class="sub-sec"><div class="sub-title" data-i18n="health.ambTitle">🚑 Ambulance & Emergency</div><div class="emergency-grid" id="emergencyGrid"></div></div>
+        <div class="sub-sec"><div class="sub-title" data-i18n="health.hospTitle">🏥 Government Hospitals</div><div class="hospital-list" id="hospitalList"></div></div>
+        <div class="sub-sec"><div class="sub-title" data-i18n="health.aarogyaTitle">🛡️ Aarogyasri</div><div class="aarogya-card" id="aarogyaCard"></div></div>
+      </div>
+      <div class="subpanel" id="sub-tips"><div class="health-grid" id="healthGrid"></div></div>
+    </section>
+
+    <!-- MEETING -->
+    <section class="view" id="view-meeting" data-view="meeting">
+      <div class="view-head"><h2 data-i18n="meeting.title">Request a Meeting</h2><p class="muted" data-i18n="meeting.sub">Auto-generated message to your MP. Edit before sending.</p></div>
+      <div class="form-row">
+        <label data-i18n="meeting.category">Category</label>
+        <div class="chips" id="meetingChips">
+          <button class="chip active" data-mcat="agriculture" data-i18n="meeting.cat.agriculture">Agriculture</button>
+          <button class="chip" data-mcat="health" data-i18n="meeting.cat.health">Health</button>
+          <button class="chip" data-mcat="roads" data-i18n="meeting.cat.roads">Roads</button>
+          <button class="chip" data-mcat="education" data-i18n="meeting.cat.education">Education</button>
+          <button class="chip" data-mcat="women" data-i18n="meeting.cat.women">Women</button>
+        </div>
+      </div>
+      <div class="form-row"><label for="meetName" data-i18n="meeting.name">Your Name</label><input id="meetName" type="text" placeholder="Full name" autocomplete="name" /></div>
+      <div class="form-row"><label for="meetVillage" data-i18n="meeting.village">Village / Mandal</label><input id="meetVillage" type="text" placeholder="e.g. Narasaraopet" autocomplete="off" /></div>
+      <div class="form-row">
+        <label for="meetMsg" data-i18n="meeting.message">Message (editable)</label>
+        <textarea id="meetMsg" rows="6" placeholder="Auto-generated message will appear here…"></textarea>
+        <div class="mic-row">
+          <button class="mic-btn small" id="btnMeetMic" aria-label="Dictate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
+          <span class="mic-row-hint" id="meetMicHint" data-i18n="meeting.mic">Tap mic to dictate (Telugu or English)</span>
+        </div>
+      </div>
+      <div class="meeting-actions">
+        <button class="btn-outline" id="btnMeetRegenerate" data-i18n="meeting.regen">Regenerate</button>
+        <button class="btn-solid" id="btnMeetSubmit" data-i18n="meeting.submit">Submit Request</button>
+      </div>
+      <div class="meeting-success" id="meetSuccess"></div>
+    </section>
+
+    <!-- MP -->
+    <section class="view" id="view-mp" data-view="mp">
+      <div class="view-head"><h2 data-i18n="mp.title">MP Parliament Activity</h2><p class="muted" data-i18n="mp.sub">Debates, questions & latest news</p></div>
+      <div class="subtabs" id="mpTabs">
+        <button class="subtab active" data-sub="activity" data-i18n="mp.tab.activity">Activity</button>
+        <button class="subtab" data-sub="mpnews" data-i18n="mp.tab.news">Latest News</button>
+      </div>
+      <div class="subpanel active" id="sub-activity"><div class="activity-list" id="activityList"></div></div>
+      <div class="subpanel" id="sub-mpnews"><div class="news-list" id="mpNewsList"><div class="news-loading" data-i18n="mp.newsLoading">Loading MP news…</div></div></div>
+    </section>
+
+    <!-- MARKETPLACE -->
+    <section class="view" id="view-market" data-view="market">
+      <div class="view-head"><h2 data-i18n="market.title">Crop Marketplace</h2><p class="muted" data-i18n="market.sub">Buy and sell crops directly with farmers</p></div>
+      <div class="subtabs" id="marketTabs">
+        <button class="subtab active" data-sub="sell" data-i18n="market.tab.sell">For Sale</button>
+        <button class="subtab" data-sub="buy" data-i18n="market.tab.buy">Buy Requests</button>
+      </div>
+      <div class="subpanel active" id="sub-sell"><div class="market-list" id="sellList"></div><button class="market-add" id="btnAddSell">+ <span data-i18n="market.addSell">Add Your Crop for Sale</span></button></div>
+      <div class="subpanel" id="sub-buy"><div class="market-list" id="buyList"></div><button class="market-add" id="btnAddBuy">+ <span data-i18n="market.addBuy">Post a Buy Request</span></button></div>
+
+      <!-- Market modal -->
+      <div class="modal" id="marketModal" aria-hidden="true">
+        <div class="modal-card">
+          <div class="modal-head">
+            <div class="modal-title" id="marketModalTitle">Post Listing</div>
+            <button class="icon-btn" id="btnCloseMarket" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="form-row"><label data-i18n="market.crop">Crop</label><input id="mktCrop" type="text" placeholder="e.g. Cotton, Paddy, Chilli" /></div>
+            <div class="form-row"><label data-i18n="market.qty">Quantity (quintals)</label><input id="mktQty" type="number" min="1" placeholder="e.g. 25" /></div>
+            <div class="form-row"><label data-i18n="market.price">Price per quintal (₹)</label><input id="mktPrice" type="number" min="1" placeholder="e.g. 7200" /></div>
+            <div class="form-row"><label data-i18n="market.location">Village / Mandal</label><input id="mktLoc" type="text" placeholder="e.g. Narasaraopet" /></div>
+            <div class="form-row"><label data-i18n="market.phone">Contact phone</label><input id="mktPhone" type="tel" placeholder="10-digit mobile" /></div>
+            <button class="btn-solid" id="btnSubmitListing" style="margin-top:8px;" data-i18n="market.submit">Submit Listing</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="view" id="view-ai" data-view="ai">
+      <div class="ai-head">
+        <div><h2 data-i18n="ai.title">AI Assistant</h2><p class="muted" id="aiModeLabel">Connecting…</p></div>
+        <button class="icon-btn" id="btnClearChat" aria-label="Clear chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+      <div class="chat" id="chat"></div>
+      <div class="chat-input">
+        <button class="mic-btn" id="btnMic" aria-label="Speak">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        </button>
+        <input id="chatInput" type="text" placeholder="Ask about crops, schemes, health…" autocomplete="off" />
+        <button class="send-btn" id="btnSend" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="voice-hint" id="voiceHint"></div>
+    </section>
+
+  </main>
+
+  <button class="fab-ai" id="fabAI" aria-label="Open AI Assistant">
+    <span class="fab-spark">✨</span>
+    <span class="fab-pulse"></span>
+  </button>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-nav="home"><div class="nav-ico">🏠</div><div class="nav-lbl" data-i18n="nav.home">Home</div></button>
+    <button class="nav-item" data-nav="market"><div class="nav-ico">🌽</div><div class="nav-lbl" data-i18n="nav.market">Market</div></button>
+    <button class="nav-item nav-center" data-nav="meeting"><div class="nav-ico">🎙️</div><div class="nav-lbl" data-i18n="nav.meeting">My Voice</div></button>
+    <button class="nav-item" data-nav="mp"><div class="nav-ico">🏛️</div><div class="nav-lbl" data-i18n="nav.mp">MP</div></button>
+    <button class="nav-item" data-nav="health"><div class="nav-ico">🏥</div><div class="nav-lbl" data-i18n="nav.health">Health</div></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+/* PALNADU VOICE v3 — fixed weather, AI, TTS + marketplace */
+'use strict';
+
+const $  = (id) => document.getElementById(id);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const on = (el, evt, fn, opts) => { if (el && typeof fn === 'function') el.addEventListener(evt, fn, opts); };
+
+const State = {
+  currentView: 'home',
+  newsCategory: 'farming',
+  meetingCategory: 'agriculture',
+  recognition: null,
+  recognizing: false,
+  recognizingTarget: null,
+  speechSupported: ('speechSynthesis' in window),
+  recogSupported: !!(window.SpeechRecognition || window.webkitSpeechRecognition),
+  voicesReady: false,
+  loadedVoices: [],
+  userInteracted: false,
+  chatHistory: [],
+  GEMINI_KEY: 'AIzaSyAlnoxKIpL5TupCCvcYLvlakMjADlR3ehA',
+  GEMINI_MODELS: ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash-lite'],
+  workingModel: null,
+  aiMode: 'real',
+  notifCount: 3,
+  lang: 'en',
+  lastWeatherCity: 'Narasaraopet',
+  initialized: { weather:false, news:false, schemes:false, health:false, meeting:false, mp:false, ai:false, market:false },
+  marketMode: 'sell',
+};
+
+let toastTimer = null;
+function toast(msg, ms) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2600);
+}
+
+function escapeHTML(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+function stripHTML(s) {
+  const d = document.createElement('div'); d.innerHTML = String(s || '');
+  return (d.textContent || d.innerText || '').replace(/\s+/g,' ').trim();
+}
+function formatDate(s) {
+  try {
+    const d = new Date(s); if (isNaN(d.getTime())) return '';
+    const diff = (Date.now() - d.getTime()) / 1000;
+    if (diff < 60) return 'just now';
+    if (diff < 3600) return Math.round(diff/60) + 'm ago';
+    if (diff < 86400) return Math.round(diff/3600) + 'h ago';
+    return d.toLocaleDateString();
+  } catch (_) { return ''; }
+}
+
+/* ==================== i18n ==================== */
+const I18N = {
+  en: {
+    'app.title':'Palnadu Voice', 'app.location':'Narasaraopet', 'app.join':'Join Free',
+    'home.hello':'Good day, Palnadu', 'home.title1':'Your Voice to', 'home.title2':'Parliament',
+    'home.sendVoice':'Send Your Voice','home.farmers':'Farmers','home.messages':'Messages','home.resolved':'Resolved',
+    'home.explore':'Explore Platform','home.tileWeather':'Live forecast','home.tileHealth':'Hospitals & tips',
+    'home.tileNews':'Farming & politics','home.tileSchemes':'Govt benefits','home.tileMeeting':'Request MP meeting',
+    'home.tileMp':'Parliament updates','home.tileMarket':'Buy & sell crops',
+    'nav.home':'Home','nav.weather':'Weather','nav.meeting':'My Voice','nav.mp':'MP','nav.health':'Health',
+    'nav.news':'News','nav.schemes':'Schemes','nav.market':'Market',
+    'weather.title':'Weather','weather.sub':'Live conditions for Narasaraopet, Palnadu',
+    'weather.loading':'Loading weather…','weather.go':'Go','weather.retry':'Retry',
+    'news.title':'News','news.sub':'Updated headlines across categories','news.loading':'Loading headlines…',
+    'news.cat.farming':'Farming','news.cat.palnadu':'Palnadu','news.cat.andhra':'Andhra','news.cat.national':'National',
+    'schemes.title':'Government Schemes','schemes.sub':'Check eligibility & apply via official portals',
+    'health.title':'Health','health.sub':'Hospitals, doctors, emergency numbers & tips',
+    'health.tab.services':'Services','health.tab.tips':'Health Tips',
+    'health.ambTitle':'🚑 Ambulance & Emergency','health.hospTitle':'🏥 Government Hospitals','health.aarogyaTitle':'🛡️ Aarogyasri',
+    'meeting.title':'Request a Meeting','meeting.sub':'Auto-generated message to your MP. Edit before sending.',
+    'meeting.category':'Category','meeting.cat.agriculture':'Agriculture','meeting.cat.health':'Health',
+    'meeting.cat.roads':'Roads','meeting.cat.education':'Education','meeting.cat.women':'Women',
+    'meeting.name':'Your Name','meeting.village':'Village / Mandal','meeting.message':'Message (editable)',
+    'meeting.mic':'Tap mic to dictate (Telugu or English)','meeting.regen':'Regenerate','meeting.submit':'Submit Request',
+    'mp.title':'MP Parliament Activity','mp.sub':'Debates, questions & latest news',
+    'mp.tab.activity':'Activity','mp.tab.news':'Latest News','mp.newsLoading':'Loading MP news…',
+    'ai.title':'AI Assistant',
+    'market.title':'Crop Marketplace','market.sub':'Buy and sell crops directly with farmers',
+    'market.tab.sell':'For Sale','market.tab.buy':'Buy Requests',
+    'market.addSell':'Add Your Crop for Sale','market.addBuy':'Post a Buy Request',
+    'market.crop':'Crop','market.qty':'Quantity (quintals)','market.price':'Price per quintal (₹)',
+    'market.location':'Village / Mandal','market.phone':'Contact phone','market.submit':'Submit Listing',
+  },
+  te: {
+    'app.title':'పల్నాడు వాయిస్','app.location':'నరసరావుపేట','app.join':'ఉచితంగా చేరండి',
+    'home.hello':'శుభదినం, పల్నాడు','home.title1':'మీ గళం','home.title2':'పార్లమెంటుకి',
+    'home.sendVoice':'మీ గళం పంపండి','home.farmers':'రైతులు','home.messages':'సందేశాలు','home.resolved':'పరిష్కరించబడినవి',
+    'home.explore':'ప్లాట్‌ఫామ్‌ను అన్వేషించండి','home.tileWeather':'లైవ్ వాతావరణం','home.tileHealth':'ఆసుపత్రులు & చిట్కాలు',
+    'home.tileNews':'వ్యవసాయం & రాజకీయాలు','home.tileSchemes':'ప్రభుత్వ పథకాలు','home.tileMeeting':'MP ని కలవండి',
+    'home.tileMp':'పార్లమెంట్ అప్‌డేట్‌లు','home.tileMarket':'పంటలు కొనండి అమ్మండి',
+    'nav.home':'హోమ్','nav.weather':'వాతావరణం','nav.meeting':'నా గళం','nav.mp':'MP','nav.health':'ఆరోగ్యం',
+    'nav.news':'వార్తలు','nav.schemes':'పథకాలు','nav.market':'మార్కెట్',
+    'weather.title':'వాతావరణం','weather.sub':'నరసరావుపేట, పల్నాడు కోసం లైవ్ వివరాలు',
+    'weather.loading':'వాతావరణం లోడ్ అవుతోంది…','weather.go':'చూడండి','weather.retry':'మళ్లీ ప్రయత్నించండి',
+    'news.title':'వార్తలు','news.sub':'వివిధ విభాగాల తాజా వార్తలు','news.loading':'వార్తలు లోడ్ అవుతున్నాయి…',
+    'news.cat.farming':'వ్యవసాయం','news.cat.palnadu':'పల్నాడు','news.cat.andhra':'ఆంధ్ర','news.cat.national':'జాతీయం',
+    'schemes.title':'ప్రభుత్వ పథకాలు','schemes.sub':'అర్హత తనిఖీ చేసి దరఖాస్తు చేసుకోండి',
+    'health.title':'ఆరోగ్యం','health.sub':'ఆసుపత్రులు, వైద్యులు, అత్యవసర నంబర్లు & చిట్కాలు',
+    'health.tab.services':'సేవలు','health.tab.tips':'ఆరోగ్య చిట్కాలు',
+    'health.ambTitle':'🚑 అంబులెన్స్ & అత్యవసరం','health.hospTitle':'🏥 ప్రభుత్వ ఆసుపత్రులు','health.aarogyaTitle':'🛡️ ఆరోగ్యశ్రీ',
+    'meeting.title':'సమావేశం అభ్యర్థించండి','meeting.sub':'MP కి స్వయంచాలక సందేశం. పంపే ముందు సవరించండి.',
+    'meeting.category':'విభాగం','meeting.cat.agriculture':'వ్యవసాయం','meeting.cat.health':'ఆరోగ్యం',
+    'meeting.cat.roads':'రోడ్లు','meeting.cat.education':'విద్య','meeting.cat.women':'మహిళలు',
+    'meeting.name':'మీ పేరు','meeting.village':'గ్రామం / మండలం','meeting.message':'సందేశం (సవరించవచ్చు)',
+    'meeting.mic':'డిక్టేట్ చేయడానికి మైక్ నొక్కండి (తెలుగు లేదా ఇంగ్లీష్)','meeting.regen':'మళ్లీ సృష్టించండి','meeting.submit':'అభ్యర్థన సమర్పించండి',
+    'mp.title':'MP పార్లమెంట్ కార్యక్రమాలు','mp.sub':'చర్చలు, ప్రశ్నలు & తాజా వార్తలు',
+    'mp.tab.activity':'కార్యక్రమాలు','mp.tab.news':'తాజా వార్తలు','mp.newsLoading':'MP వార్తలు లోడ్ అవుతున్నాయి…',
+    'ai.title':'AI సహాయకుడు',
+    'market.title':'పంట మార్కెట్','market.sub':'రైతులతో నేరుగా పంటలు కొనండి అమ్మండి',
+    'market.tab.sell':'అమ్మకానికి','market.tab.buy':'కొనుగోలు అభ్యర్థనలు',
+    'market.addSell':'మీ పంటను అమ్మకానికి జోడించండి','market.addBuy':'కొనుగోలు అభ్యర్థన పోస్ట్ చేయండి',
+    'market.crop':'పంట','market.qty':'పరిమాణం (క్వింటాళ్ళు)','market.price':'క్వింటాల్‌కు ధర (₹)',
+    'market.location':'గ్రామం / మండలం','market.phone':'సంప్రదింపు ఫోన్','market.submit':'జాబితా సమర్పించండి',
+  },
+};
+
+function t(key) {
+  const d = I18N[State.lang] && I18N[State.lang][key];
+  if (d) return d;
+  return (I18N.en[key] !== undefined) ? I18N.en[key] : key;
+}
+
+function applyI18n() {
+  $$('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    const val = t(k); if (val) el.textContent = val;
+  });
+  const wCity = $('weatherCity'); if (wCity) wCity.placeholder = State.lang === 'te' ? 'మరో నగరం పేరు రాయండి…' : 'Try another city…';
+  const cInput = $('chatInput'); if (cInput) cInput.placeholder = State.lang === 'te' ? 'పంటలు, పథకాలు, ఆరోగ్యం గురించి అడగండి…' : 'Ask about crops, schemes, health…';
+  const mName = $('meetName'); if (mName) mName.placeholder = State.lang === 'te' ? 'పూర్తి పేరు' : 'Full name';
+  const mVillage = $('meetVillage'); if (mVillage) mVillage.placeholder = State.lang === 'te' ? 'ఉదా. నరసరావుపేట' : 'e.g. Narasaraopet';
+  const mMsg = $('meetMsg'); if (mMsg) mMsg.placeholder = State.lang === 'te' ? 'స్వయంచాలక సందేశం ఇక్కడ కనిపిస్తుంది…' : 'Auto-generated message will appear here…';
+  const lb = $('btnLang');
+  if (lb) { lb.textContent = State.lang === 'en' ? 'తె' : 'EN'; lb.classList.toggle('te-active', State.lang === 'te'); }
+  if (State.initialized.schemes) renderSchemes();
+  if (State.initialized.health) { renderHealth(); renderEmergency(); renderHospitals(); renderAarogya(); }
+  if (State.initialized.mp) renderActivity();
+  if (State.initialized.meeting) regenerateMeetingMessage();
+  if (State.initialized.market) renderMarket();
+}
+
+function toggleLang() {
+  State.lang = State.lang === 'en' ? 'te' : 'en';
+  try { localStorage.setItem('pv_lang', State.lang); } catch (_) {}
+  applyI18n();
+  toast(State.lang === 'te' ? 'తెలుగు ఎంచుకున్నారు' : 'English selected');
+}
+
+/* ==================== NAV ==================== */
+function setView(name) {
+  if (!name) return;
+  State.currentView = name;
+  $$('.view').forEach(v => v.classList.remove('active'));
+  const target = $('view-' + name); if (target) target.classList.add('active');
+  const fab = $('fabAI'); if (fab) fab.classList.toggle('hidden', name === 'ai');
+  $$('.nav-item').forEach(b => b.classList.toggle('active', b.getAttribute('data-nav') === name));
+  try {
+    if (name === 'weather' && !State.initialized.weather) { loadWeather(null); State.initialized.weather = true; }
+    if (name === 'news' && !State.initialized.news) { loadNews(State.newsCategory); State.initialized.news = true; }
+    if (name === 'schemes' && !State.initialized.schemes) { renderSchemes(); State.initialized.schemes = true; }
+    if (name === 'health' && !State.initialized.health) { renderEmergency(); renderHospitals(); renderAarogya(); renderHealth(); State.initialized.health = true; }
+    if (name === 'meeting' && !State.initialized.meeting) { regenerateMeetingMessage(); State.initialized.meeting = true; }
+    if (name === 'mp' && !State.initialized.mp) { renderActivity(); loadMPNews(); State.initialized.mp = true; }
+    if (name === 'market' && !State.initialized.market) { renderMarket(); State.initialized.market = true; }
+    if (name === 'ai' && !State.initialized.ai) { initAI(); State.initialized.ai = true; }
+  } catch (err) {
+    console.error('[setView]', err);
+    toast('Section failed — others still work.');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function bindNavigation() {
+  $$('.nav-item').forEach(btn => on(btn, 'click', () => { const n = btn.getAttribute('data-nav'); if (n) setView(n); }));
+  $$('[data-goto]').forEach(btn => on(btn, 'click', () => setView(btn.getAttribute('data-goto'))));
+  on($('btnSendVoice'), 'click', () => setView('meeting'));
+  on($('fabAI'), 'click', () => setView('ai'));
+  on($('btnJoin'), 'click', () => toast(t('app.join') + ' — registration coming soon.'));
+  on($('btnNotif'), 'click', () => toast(State.notifCount + ' new updates from your MP.'));
+  on($('btnLang'), 'click', toggleLang);
+}
+
+function bindSubtabs(containerId, panelPrefix) {
+  const container = $(containerId); if (!container) return;
+  $$('.subtab', container).forEach(btn => {
+    on(btn, 'click', () => {
+      const key = btn.getAttribute('data-sub'); if (!key) return;
+      $$('.subtab', container).forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Find sibling subpanels in the same view
+      const view = container.closest('.view'); if (!view) return;
+      $$('.subpanel', view).forEach(p => p.classList.remove('active'));
+      const panel = $(panelPrefix + key);
+      if (panel) panel.classList.add('active');
+      if (containerId === 'marketTabs') { State.marketMode = key; }
+    });
+  });
+}
+
+function animateCounters() {
+  $$('.stat-num').forEach(el => {
+    const target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    const start = performance.now(), duration = 1400;
+    function step(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * ease).toLocaleString('en-IN');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ==================== WEATHER (HARDENED) ==================== */
+const WEATHER_DEFAULTS = { lat: 16.2348, lon: 80.0490, name: 'Narasaraopet' };
+
+const WEATHER_CODE = {
+  0:{l:'Clear sky',i:'☀️'},1:{l:'Mainly clear',i:'🌤️'},2:{l:'Partly cloudy',i:'⛅'},3:{l:'Overcast',i:'☁️'},
+  45:{l:'Fog',i:'🌫️'},48:{l:'Rime fog',i:'🌫️'},
+  51:{l:'Light drizzle',i:'🌦️'},53:{l:'Drizzle',i:'🌦️'},55:{l:'Heavy drizzle',i:'🌧️'},
+  61:{l:'Light rain',i:'🌦️'},63:{l:'Rain',i:'🌧️'},65:{l:'Heavy rain',i:'🌧️'},
+  71:{l:'Light snow',i:'🌨️'},73:{l:'Snow',i:'🌨️'},75:{l:'Heavy snow',i:'❄️'},
+  80:{l:'Rain showers',i:'🌦️'},81:{l:'Heavy showers',i:'🌧️'},82:{l:'Violent showers',i:'⛈️'},
+  95:{l:'Thunderstorm',i:'⛈️'},96:{l:'Thunderstorm + hail',i:'⛈️'},99:{l:'Severe storm',i:'⛈️'},
+};
+
+async function fetchJSON(url, opts) {
+  // Hard 12s timeout to fail fast
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const res = await fetch(url, Object.assign({ signal: ctrl.signal }, opts || {}));
+    clearTimeout(timer);
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      throw new Error('HTTP ' + res.status + ' ' + txt.slice(0, 100));
+    }
+    return await res.json();
+  } catch (e) {
+    clearTimeout(timer);
+    throw e;
+  }
+}
+
+async function loadWeather(cityName) {
+  const card = $('weatherCard');
+  if (!card) return;
+  card.innerHTML = '<div class="weather-loading">' + escapeHTML(t('weather.loading')) + '</div>';
+  const advice = $('weatherAdvice'); if (advice) advice.classList.remove('show');
+
+  // Strategy: if no city provided OR it's the default, skip geocoding entirely
+  let loc = WEATHER_DEFAULTS;
+  const c = (cityName || '').trim();
+  if (c && c.toLowerCase() !== 'narasaraopet') {
+    try {
+      const geo = await fetchJSON('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=' + encodeURIComponent(c));
+      if (geo && geo.results && geo.results[0]) {
+        loc = { lat: geo.results[0].latitude, lon: geo.results[0].longitude, name: geo.results[0].name + (geo.results[0].admin1 ? ', ' + geo.results[0].admin1 : '') };
+      } else {
+        throw new Error('Location not found: ' + c);
+      }
+    } catch (err) {
+      console.error('[geocode]', err);
+      card.innerHTML = '<div class="w-error">⚠ ' +
+        (State.lang === 'te' ? 'నగరం దొరకలేదు: ' : 'City not found: ') + escapeHTML(c) +
+        '<br>' + (State.lang === 'te' ? 'వేరే పేరు రాసి మళ్లీ ప్రయత్నించండి.' : 'Try a different name and retry.') +
+        '</div>';
+      return;
+    }
+  }
+  State.lastWeatherCity = loc.name;
+
+  // Try multiple times with different settings for max reliability
+  const url = 'https://api.open-meteo.com/v1/forecast'
+    + '?latitude=' + loc.lat
+    + '&longitude=' + loc.lon
+    + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code'
+    + '&timezone=auto';
+
+  let data = null, lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      data = await fetchJSON(url);
+      if (data && data.current) break;
+      throw new Error('no current data');
+    } catch (e) {
+      lastErr = e;
+      console.warn('[weather] attempt ' + (attempt+1) + ' failed:', e.message);
+      if (attempt < 2) await new Promise(r => setTimeout(r, 800 * (attempt+1)));
+    }
+  }
+
+  if (!data || !data.current) {
+    const msg = lastErr ? lastErr.message : 'unknown error';
+    card.innerHTML = '<div class="w-error">⚠ ' +
+      (State.lang === 'te' ? 'వాతావరణం లోడ్ చేయలేకపోయాం.' : 'Could not load weather.') +
+      '<br><br>' + (State.lang === 'te' ? 'కారణం: ' : 'Reason: ') + escapeHTML(msg) +
+      '<br><br>' + (State.lang === 'te' ? 'ఇంటర్నెట్ తనిఖీ చేసి "మళ్లీ ప్రయత్నించండి" నొక్కండి.' : 'Check internet and press "Retry".') +
+      '</div>';
+    return;
+  }
+
+  const cur = data.current;
+  const code = WEATHER_CODE[cur.weather_code] || { l: 'Conditions unavailable', i: '🌡️' };
+  const temp  = Math.round(cur.temperature_2m);
+  const feels = Math.round(cur.apparent_temperature);
+  const hum   = Math.round(cur.relative_humidity_2m);
+  const wind  = Math.round(cur.wind_speed_10m);
+
+  card.innerHTML =
+    '<div class="w-top">' +
+      '<div><div class="w-city">' + escapeHTML(loc.name) + '</div>' +
+      '<div class="w-cond">' + escapeHTML(code.l) + '</div></div>' +
+      '<div class="w-icon">' + code.i + '</div>' +
+    '</div>' +
+    '<div class="w-temp">' + temp + '<sup>°C</sup></div>' +
+    '<div class="w-meta">' +
+      '<div class="w-meta-item"><div class="k">Feels</div><div class="v">' + feels + '°C</div></div>' +
+      '<div class="w-meta-item"><div class="k">Humidity</div><div class="v">' + hum + '%</div></div>' +
+      '<div class="w-meta-item"><div class="k">Wind</div><div class="v">' + wind + ' km/h</div></div>' +
+    '</div>';
+
+  renderWeatherAdvice(temp, hum, cur.weather_code);
+}
+
+function renderWeatherAdvice(temp, hum, code) {
+  const el = $('weatherAdvice'); if (!el) return;
+  const tips = [];
+  if ([61,63,65,80,81,82,95,96,99].indexOf(code) !== -1) {
+    tips.push(State.lang === 'te' ? '<strong>భారీ వర్షం:</strong> పిచికారీ ఆపండి, ధాన్యం కప్పండి.' : '<strong>Heavy rain:</strong> Delay spraying; cover harvested grain.');
+  } else if (temp >= 38) {
+    tips.push(State.lang === 'te' ? '<strong>వేడి:</strong> ఉదయాన్నే నీరు పెట్టండి, పశువులను నీడలో ఉంచండి.' : '<strong>Heat stress:</strong> Irrigate early; protect livestock.');
+  }
+  if (hum >= 80) tips.push(State.lang === 'te' ? '<strong>తేమ:</strong> పత్తి, మిర్చిలో శిలీంద్ర వ్యాధులు గమనించండి.' : '<strong>Humidity:</strong> Watch for fungal disease in cotton/chilli.');
+  if (!tips.length) tips.push(State.lang === 'te' ? '<strong>పనికి మంచిరోజు.</strong> నీరు బాగా తాగండి.' : '<strong>Good day for field work.</strong> Stay hydrated.');
+  el.innerHTML = '🌾 ' + tips.join('<br>🌾 ');
+  el.classList.add('show');
+}
+
+function bindWeather() {
+  on($('btnWeatherGo'), 'click', () => {
+    const v = ($('weatherCity') && $('weatherCity').value || '').trim();
+    if (!v) { toast(State.lang === 'te' ? 'నగరం పేరు రాయండి' : 'Enter a city name.'); return; }
+    loadWeather(v);
+  });
+  on($('btnWeatherRetry'), 'click', () => loadWeather(State.lastWeatherCity === 'Narasaraopet' ? null : State.lastWeatherCity));
+  on($('weatherCity'), 'keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = $('btnWeatherGo'); if (b) b.click(); } });
+}
+
+/* ==================== NEWS ==================== */
+const NEWS_FEEDS = {
+  farming:  'https://news.google.com/rss/search?q=indian+agriculture+farmers&hl=en-IN&gl=IN&ceid=IN:en',
+  palnadu:  'https://news.google.com/rss/search?q=Palnadu+Narasaraopet+Guntur&hl=en-IN&gl=IN&ceid=IN:en',
+  andhra:   'https://news.google.com/rss/search?q=Andhra+Pradesh+politics&hl=en-IN&gl=IN&ceid=IN:en',
+  national: 'https://news.google.com/rss/search?q=India+top+news&hl=en-IN&gl=IN&ceid=IN:en',
+};
+const NEWS_DEMO = {
+  farming: [
+    { title: 'MSP revised for kharif crops ahead of procurement', source: 'Demo · Agri Wire', link: '#', desc: 'Government announces revised MSP for paddy and pulses.' },
+    { title: 'Drip irrigation subsidy extended to small farmers', source: 'Demo · Rural News', link: '#', desc: 'Now covers holdings below 2 acres with 90% subsidy.' },
+  ],
+  palnadu: [{ title: 'Narasaraopet gets new agri-market yard', source: 'Demo · Palnadu Today', link: '#', desc: 'Upgraded mandi facility benefits Palnadu farmers.' }],
+  andhra:  [{ title: 'AP cabinet clears farmer welfare package', source: 'Demo · AP Brief', link: '#', desc: 'New support measures for debt-stressed farmers.' }],
+  national:[{ title: 'RBI holds repo rate; eyes food inflation', source: 'Demo · National Wire', link: '#', desc: 'Monetary policy unchanged amid monsoon outlook.' }],
+};
+
+async function loadNews(cat) {
+  const list = $('newsList'); if (!list) return;
+  list.innerHTML = '<div class="news-loading">' + escapeHTML(t('news.loading')) + '</div>';
+  const feed = NEWS_FEEDS[cat]; if (!feed) { renderNewsError('Unknown category'); return; }
+  try {
+    const data = await fetchJSON('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feed));
+    if (!data || data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) throw new Error('Empty feed');
+    renderNewsList(list, data.items.slice(0, 12).map(it => ({
+      title: it.title || 'Untitled', link: it.link || '#',
+      source: (data.feed && data.feed.title) || 'News',
+      desc: stripHTML(it.description || '').slice(0, 140),
+      date: it.pubDate || '',
+    })));
+  } catch (err) {
+    console.warn('[news] fallback —', err.message);
+    const demo = (NEWS_DEMO[cat] || []).map(x => Object.assign({ date: '' }, x));
+    if (!demo.length) { renderNewsError('No headlines available right now.'); return; }
+    list.innerHTML = '';
+    const banner = document.createElement('div');
+    banner.className = 'news-error';
+    banner.textContent = State.lang === 'te' ? 'లైవ్ వార్తలు అందుబాటులో లేవు — డెమో చూపిస్తోంది.' : 'Live feed unavailable — showing demo.';
+    list.appendChild(banner);
+    renderNewsList(list, demo, true);
+  }
+}
+
+function renderNewsList(list, items, appendMode) {
+  if (!list) return;
+  if (!appendMode) list.innerHTML = '';
+  items.forEach(it => {
+    const a = document.createElement('a');
+    a.className = 'news-card';
+    a.href = it.link && it.link !== '#' ? it.link : '#';
+    if (a.href !== '#') { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    a.innerHTML =
+      '<div class="news-title">' + escapeHTML(it.title) + '</div>' +
+      '<div class="news-snippet">' + escapeHTML(it.desc || '') + '</div>' +
+      '<div class="news-meta"><span class="news-source">' + escapeHTML(it.source) + '</span>' +
+      (it.date ? '<span>·</span><span>' + escapeHTML(formatDate(it.date)) + '</span>' : '') + '</div>';
+    list.appendChild(a);
+  });
+}
+
+function renderNewsError(msg) {
+  const list = $('newsList'); if (!list) return;
+  list.innerHTML = '<div class="news-error">⚠ ' + escapeHTML(msg) + '</div>';
+}
+
+function bindNews() {
+  $$('#newsChips .chip').forEach(chip => {
+    on(chip, 'click', () => {
+      $$('#newsChips .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const cat = chip.getAttribute('data-cat');
+      if (cat) { State.newsCategory = cat; loadNews(cat); }
+    });
+  });
+}
+
+/* ==================== SCHEMES ==================== */
+const SCHEMES = [
+  { id: 'pmkisan', icon: '🌾',
+    title: { en: 'PM-KISAN Samman Nidhi', te: 'PM-KISAN సమ్మాన్ నిధి' },
+    desc: { en: '₹6,000/year direct income support to landholding farmer families in 3 installments.', te: 'భూమి ఉన్న రైతు కుటుంబాలకు ₹6,000 సంవత్సరానికి, 3 విడతల్లో.' },
+    link: 'https://pmkisan.gov.in/',
+    eligibility: {
+      fields: [
+        { id: 'land', label: { en: 'Land status', te: 'భూమి స్థితి' }, options: [{en:'Landholding farmer',te:'భూమి ఉన్న రైతు'},{en:'Landless labourer',te:'భూమి లేని కూలీ'},{en:'Institutional land',te:'సంస్థాగత భూమి'}] },
+        { id: 'citizen', label: { en: 'Indian citizen?', te: 'భారతీయ పౌరుడా?' }, options: [{en:'Yes',te:'అవును'},{en:'No',te:'కాదు'}] },
+        { id: 'tax', label: { en: 'Income tax payer?', te: 'ఆదాయపు పన్ను చెల్లింపుదారుడా?' }, options: [{en:'No',te:'కాదు'},{en:'Yes',te:'అవును'}] },
+      ],
+      check: (f) => {
+        if (f.citizen !== 'Yes') return { ok: false, msg: 'Only Indian citizens are eligible.' };
+        if (f.land !== 'Landholding farmer') return { ok: false, msg: 'PM-KISAN is for landholding farmer families only.' };
+        if (f.tax === 'Yes') return { ok: false, msg: 'Income tax payers are excluded.' };
+        return { ok: true, msg: 'You likely qualify. Apply via the official portal.' };
+      }
+    }
+  },
+  { id: 'rythubharosa', icon: '🤝',
+    title: { en: 'Rythu Bharosa (AP)', te: 'రైతు భరోసా (AP)' },
+    desc: { en: 'AP state top-up to PM-KISAN for additional input support.', te: 'PM-KISAN పైన AP రాష్ట్ర అదనపు మద్దతు.' },
+    link: 'https://ysrrythubharosa.ap.gov.in/',
+    eligibility: {
+      fields: [
+        { id: 'state', label: { en: 'State', te: 'రాష్ట్రం' }, options: [{en:'Andhra Pradesh',te:'ఆంధ్రప్రదేశ్'},{en:'Other',te:'ఇతర'}] },
+        { id: 'family', label: { en: 'Farmer family?', te: 'రైతు కుటుంబమా?' }, options: [{en:'Yes',te:'అవును'},{en:'No',te:'కాదు'}] },
+      ],
+      check: (f) => {
+        if (f.state !== 'Andhra Pradesh') return { ok: false, msg: 'Scheme is exclusive to AP residents.' };
+        if (f.family !== 'Yes') return { ok: false, msg: 'Applicant must be from a farmer family.' };
+        return { ok: true, msg: 'You may be eligible — verify at your village secretariat.' };
+      }
+    }
+  },
+  { id: 'pmfby', icon: '🛡️',
+    title: { en: 'PM Fasal Bima Yojana', te: 'PM ఫసల్ బీమా యోజన' },
+    desc: { en: 'Crop insurance for losses from natural calamities, pests and diseases.', te: 'ప్రకృతి వైపరీత్యాలు, పురుగుల వల్ల పంట నష్టాలకు బీమా.' },
+    link: 'https://pmfby.gov.in/',
+    eligibility: {
+      fields: [
+        { id: 'crop', label: { en: 'Notified crop?', te: 'నోటిఫైడ్ పంట?' }, options: [{en:'Yes',te:'అవును'},{en:'No / not sure',te:'కాదు / తెలీదు'}] },
+        { id: 'area', label: { en: 'Notified area?', te: 'నోటిఫైడ్ ప్రాంతం?' }, options: [{en:'Yes',te:'అవును'},{en:'No',te:'కాదు'}] },
+      ],
+      check: (f) => {
+        if (f.crop !== 'Yes' || f.area !== 'Yes') return { ok: false, msg: 'Coverage depends on crop & area being notified. Check with your bank or CSC.' };
+        return { ok: true, msg: 'Enrol via your bank, PACS, or CSC before cut-off.' };
+      }
+    }
+  },
+  { id: 'kcc', icon: '💳',
+    title: { en: 'Kisan Credit Card', te: 'కిసాన్ క్రెడిట్ కార్డ్' },
+    desc: { en: 'Subsidised short-term credit for crop production and allied activities.', te: 'పంట ఉత్పత్తికి సబ్సిడీ వడ్డీతో స్వల్పకాలిక రుణం.' },
+    link: 'https://www.myscheme.gov.in/schemes/kcc',
+    eligibility: {
+      fields: [
+        { id: 'role', label: { en: 'Role', te: 'పాత్ర' }, options: [{en:'Farmer / tenant',te:'రైతు / కౌలుదారు'},{en:'SHG member (agri)',te:'SHG సభ్యుడు'},{en:'Not related to agriculture',te:'వ్యవసాయంతో సంబంధం లేదు'}] },
+        { id: 'age', label: { en: 'Age', te: 'వయసు' }, options: [{en:'18–75',te:'18–75'},{en:'Under 18',te:'18 కంటే తక్కువ'},{en:'Over 75',te:'75 కంటే ఎక్కువ'}] },
+      ],
+      check: (f) => {
+        if (f.role === 'Not related to agriculture') return { ok: false, msg: 'KCC is for farmers and allied workers.' };
+        if (f.age !== '18–75') return { ok: false, msg: 'Eligibility window is 18–75 years.' };
+        return { ok: true, msg: 'Likely eligible — apply at any bank with land documents.' };
+      }
+    }
+  },
+];
+
+function schText(obj) { if (!obj) return ''; if (typeof obj === 'string') return obj; return obj[State.lang] || obj.en || ''; }
+
+function renderSchemes() {
+  const list = $('schemesList'); if (!list) return;
+  list.innerHTML = '';
+  SCHEMES.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'scheme-card';
+    card.innerHTML =
+      '<div class="scheme-head"><div class="scheme-badge">' + s.icon + '</div><div class="scheme-title">' + escapeHTML(schText(s.title)) + '</div></div>' +
+      '<div class="scheme-desc">' + escapeHTML(schText(s.desc)) + '</div>' +
+      '<div class="scheme-actions">' +
+        '<button class="btn-outline" data-elig="' + s.id + '">' + (State.lang === 'te' ? 'అర్హత' : 'Check Eligibility') + '</button>' +
+        '<a class="btn-solid" href="' + s.link + '" target="_blank" rel="noopener noreferrer">' + (State.lang === 'te' ? 'అధికారిక సైట్' : 'Official Site') + '</a>' +
+      '</div>';
+    list.appendChild(card);
+  });
+  $$('[data-elig]').forEach(btn => on(btn, 'click', () => openEligibility(btn.getAttribute('data-elig'))));
+}
+
+function openEligibility(id) {
+  const scheme = SCHEMES.find(s => s.id === id); if (!scheme) return;
+  const modal = $('eligModal'), body = $('eligBody'), title = $('eligTitle');
+  if (!modal || !body || !title) return;
+  title.textContent = schText(scheme.title) + ' — ' + (State.lang === 'te' ? 'అర్హత' : 'Eligibility');
+  body.innerHTML = '';
+  scheme.eligibility.fields.forEach(f => {
+    const wrap = document.createElement('div');
+    wrap.className = 'form-row';
+    const opts = f.options.map(o => {
+      const val = (typeof o === 'object') ? o.en : o;
+      const lbl = (typeof o === 'object') ? (o[State.lang] || o.en) : o;
+      return '<option value="' + escapeHTML(val) + '">' + escapeHTML(lbl) + '</option>';
+    }).join('');
+    const lblText = (typeof f.label === 'object') ? (f.label[State.lang] || f.label.en) : f.label;
+    wrap.innerHTML = '<label for="elig-' + f.id + '">' + escapeHTML(lblText) + '</label>' +
+      '<select id="elig-' + f.id + '">' + opts + '</select>';
+    body.appendChild(wrap);
+  });
+  const resultBox = document.createElement('div');
+  resultBox.className = 'elig-result'; resultBox.id = 'eligResult';
+  body.appendChild(resultBox);
+  const actions = document.createElement('div');
+  actions.className = 'scheme-actions';
+  actions.innerHTML = '<button class="btn-outline" id="btnEligCheck">' + (State.lang === 'te' ? 'తనిఖీ' : 'Check') + '</button>' +
+    '<a class="btn-solid" href="' + scheme.link + '" target="_blank" rel="noopener noreferrer">' + (State.lang === 'te' ? 'దరఖాస్తు' : 'Apply') + '</a>';
+  body.appendChild(actions);
+  on($('btnEligCheck'), 'click', () => {
+    const values = {};
+    scheme.eligibility.fields.forEach(f => { const el = $('elig-' + f.id); values[f.id] = el ? el.value : ''; });
+    let result;
+    try { result = scheme.eligibility.check(values); }
+    catch (e) { result = { ok: false, msg: 'Could not evaluate.' }; }
+    const box = $('eligResult'); if (!box) return;
+    box.classList.remove('ok','no');
+    box.classList.add('show', result.ok ? 'ok' : 'no');
+    box.innerHTML = (result.ok ? '✅ ' : '⚠️ ') + escapeHTML(result.msg);
+  });
+  modal.classList.add('show');
+}
+
+function bindSchemes() {
+  on($('btnCloseElig'), 'click', () => { const m = $('eligModal'); if (m) m.classList.remove('show'); });
+  on($('eligModal'), 'click', (e) => { if (e.target && e.target.id === 'eligModal') { e.target.classList.remove('show'); } });
+}
+
+/* ==================== HEALTH ==================== */
+const EMERGENCY = [
+  { ico: '🚑', name: { en: 'Ambulance', te: 'అంబులెన్స్' }, num: '108' },
+  { ico: '☎️', name: { en: 'Police', te: 'పోలీస్' }, num: '100' },
+  { ico: '🔥', name: { en: 'Fire', te: 'అగ్నిమాపక' }, num: '101' },
+  { ico: '🚨', name: { en: 'Emergency (All)', te: 'ఎమర్జెన్సీ' }, num: '112' },
+  { ico: '👶', name: { en: 'Child Helpline', te: 'పిల్లల హెల్ప్‌లైన్' }, num: '1098' },
+  { ico: '👩', name: { en: 'Women Helpline', te: 'మహిళా హెల్ప్‌లైన్' }, num: '181' },
+];
+const HOSPITALS = [
+  { name: { en: 'Govt. Area Hospital, Narasaraopet', te: 'ప్రభుత్వ ఏరియా ఆసుపత్రి, నరసరావుపేట' },
+    addr: { en: 'Main Road, Narasaraopet, Palnadu Dist.', te: 'మెయిన్ రోడ్, నరసరావుపేట, పల్నాడు జిల్లా' },
+    phone: '08647-222101', tags: ['OPD 24×7','Maternity','Emergency'],
+    doctors: [{name:'Dr. Suresh Reddy',spec:'General Medicine',exp:'18 yrs'},{name:'Dr. Lakshmi Devi',spec:'Gynaecology',exp:'12 yrs'}] },
+  { name: { en: 'CHC Chilakaluripet', te: 'CHC చిలకలూరిపేట' },
+    addr: { en: 'Hospital Road, Chilakaluripet, Palnadu', te: 'హాస్పిటల్ రోడ్, చిలకలూరిపేట' },
+    phone: '08647-256233', tags: ['OPD','Paediatric','Pharmacy'],
+    doctors: [{name:'Dr. Venkat Rao',spec:'Paediatrics',exp:'10 yrs'}] },
+  { name: { en: 'Guntur Govt. General Hospital', te: 'గుంటూరు ప్రభుత్వ జనరల్ ఆసుపత్రి' },
+    addr: { en: 'Kothapet, Guntur', te: 'కొత్తపేట, గుంటూరు' },
+    phone: '0863-2221010', tags: ['Tertiary','Trauma','ICU'],
+    doctors: [{name:'Dr. Anand Prasad',spec:'Cardiology',exp:'22 yrs'},{name:'Dr. Meena Kumari',spec:'General Surgery',exp:'15 yrs'}] },
+];
+
+function renderEmergency() {
+  const grid = $('emergencyGrid'); if (!grid) return;
+  grid.innerHTML = '';
+  EMERGENCY.forEach(e => {
+    const a = document.createElement('a');
+    a.className = 'emergency-card'; a.href = 'tel:' + e.num;
+    a.innerHTML = '<div class="emergency-ico">' + e.ico + '</div>' +
+      '<div class="emergency-name">' + escapeHTML(schText(e.name)) + '</div>' +
+      '<div class="emergency-num">' + escapeHTML(e.num) + '</div>';
+    grid.appendChild(a);
+  });
+}
+
+function renderHospitals() {
+  const list = $('hospitalList'); if (!list) return;
+  list.innerHTML = '';
+  HOSPITALS.forEach(h => {
+    const card = document.createElement('div');
+    card.className = 'hospital-card';
+    const tags = (h.tags || []).map(x => '<span class="hospital-tag">' + escapeHTML(x) + '</span>').join('');
+    const docs = (h.doctors || []).map(d => '• ' + escapeHTML(d.name) + ' — ' + escapeHTML(d.spec) + ' (' + escapeHTML(d.exp) + ')').join('<br>');
+    card.innerHTML =
+      '<div class="hospital-name">' + escapeHTML(schText(h.name)) + '</div>' +
+      '<div class="hospital-addr">' + escapeHTML(schText(h.addr)) + '</div>' +
+      '<div class="hospital-row">' + tags +
+      '<a class="hospital-call" href="tel:' + escapeHTML(h.phone) + '">📞 ' + escapeHTML(h.phone) + '</a></div>' +
+      (docs ? '<div class="hospital-doctors">' + docs + '</div>' : '');
+    list.appendChild(card);
+  });
+}
+
+function renderAarogya() {
+  const box = $('aarogyaCard'); if (!box) return;
+  if (State.lang === 'te') {
+    box.innerHTML = '<strong>YSR ఆరోగ్యశ్రీ</strong> BPL కుటుంబాలకు ₹25 లక్షల వరకు నగదు రహిత చికిత్స. గుండె శస్త్రచికిత్సలు, క్యాన్సర్, డయాలిసిస్ మరియు 3,000+ ఇతర చికిత్సలు.<br><strong>హెల్ప్‌లైన్:</strong> 104<br><a href="https://www.ysraarogyasri.ap.gov.in/" target="_blank" rel="noopener noreferrer">అధికారిక పోర్టల్ →</a>';
+  } else {
+    box.innerHTML = '<strong>YSR Aarogyasri</strong> provides cashless medical treatment up to ₹25 lakh for BPL families. Covers heart surgeries, cancer care, dialysis and 3,000+ other procedures.<br><strong>Helpline:</strong> 104<br><a href="https://www.ysraarogyasri.ap.gov.in/" target="_blank" rel="noopener noreferrer">Official portal →</a>';
+  }
+}
+
+const HEALTH_TIPS = [
+  { icon:'🌾', title:{en:'Foxtail & Little Millet',te:'కొర్రలు & సామలు'}, desc:{en:'Low GI, high fibre. Replaces polished rice — helps blood sugar in farmers over 40.',te:'తక్కువ GI, ఎక్కువ ఫైబర్. అన్నం బదులు తినండి — 40+ వయసులో షుగర్ నియంత్రణ.'} },
+  { icon:'🥣', title:{en:'Ragi Java',te:'రాగి జావ'}, desc:{en:'Overnight-fermented ragi porridge with buttermilk. Cooling, hydrating, calcium-rich.',te:'రాత్రి పులియబెట్టిన రాగి జావ మజ్జిగతో. చల్లన, కాల్షియం అధికం.'} },
+  { icon:'💧', title:{en:'Hydration',te:'నీరు'}, desc:{en:'3–4 litres on working days. Add salt and lemon for electrolytes.',te:'పని రోజుల్లో 3–4 లీటర్లు. ఉప్పు, నిమ్మ కలపండి.'} },
+  { icon:'🦠', title:{en:'Pesticide Safety',te:'పురుగుమందు భద్రత'}, desc:{en:'Wear gloves & mask. Bathe within 30 min. No smoking/eating while spraying.',te:'గ్లౌజులు మాస్క్ ధరించండి. 30 నిమి. లో స్నానం. స్ప్రే చేస్తూ తినవద్దు.'} },
+  { icon:'🚶', title:{en:'Back & Knee Care',te:'వెన్ను మోకాళ్ల సంరక్షణ'}, desc:{en:'Rotate posture during transplanting. Stretching + turmeric milk reduces pain.',te:'నాట్లు వేసేటప్పుడు భంగిమ మార్చండి. సాగదీత + పసుపు పాలు.'} },
+  { icon:'🩺', title:{en:'Monthly Check-ups',te:'నెలవారీ పరీక్షలు'}, desc:{en:'Free BP & diabetes screening at PHC. Early detection saves lives.',te:'PHC వద్ద ఉచిత BP & షుగర్ పరీక్ష. ముందుగా గుర్తిస్తే ప్రాణాలు రక్షించవచ్చు.'} },
+];
+
+function renderHealth() {
+  const grid = $('healthGrid'); if (!grid) return;
+  grid.innerHTML = '';
+  HEALTH_TIPS.forEach(h => {
+    const card = document.createElement('div');
+    card.className = 'health-card';
+    card.innerHTML = '<div class="health-ico">' + h.icon + '</div>' +
+      '<div><div class="health-title">' + escapeHTML(schText(h.title)) + '</div>' +
+      '<div class="health-desc">' + escapeHTML(schText(h.desc)) + '</div></div>';
+    grid.appendChild(card);
+  });
+}
+
+/* ==================== MEETING ==================== */
+const MEETING_TEMPLATES = {
+  en: {
+    agriculture: 'Respected Shri Krishna Devarayalu garu,\n\nI am {name} from {village}, a farmer from your constituency. I am writing regarding agricultural concerns in our area — including irregular cotton prices, input subsidy delays, and the urgent need for improved irrigation. Many farmers in our village are struggling this season.\n\nI humbly request a meeting to discuss these issues and seek your support.\n\nThank you,\n{name}',
+    health: 'Respected Shri Krishna Devarayalu garu,\n\nI am {name} from {village}. I am writing about urgent health concerns — staff shortages at the PHC, ambulance delays, and lack of specialist doctors for women and children.\n\nI kindly request a meeting to discuss solutions.\n\nThank you,\n{name}',
+    roads: 'Respected Shri Krishna Devarayalu garu,\n\nI am {name} from {village}. The roads connecting our village to the main town are in poor condition — potholes, broken culverts, and no streetlights make daily travel dangerous, especially for children and patients.\n\nI request your urgent attention and a meeting to discuss repair works.\n\nThank you,\n{name}',
+    education: 'Respected Shri Krishna Devarayalu garu,\n\nI am {name} from {village}. Our government school needs urgent support — shortage of teachers, broken classrooms, no proper toilets for girls, and no internet for digital learning.\n\nI request a meeting to discuss improving educational facilities for our children.\n\nThank you,\n{name}',
+    women: 'Respected Shri Krishna Devarayalu garu,\n\nI am {name} from {village}, writing on behalf of women in our area. We seek your support for women’s empowerment — skill training, SHG credit, safety in public spaces, and better maternity care.\n\nI humbly request a meeting to present our concerns.\n\nThank you,\n{name}',
+  },
+  te: {
+    agriculture: 'గౌరవనీయులైన శ్రీ కృష్ణ దేవరాయలు గారికి,\n\nనేను {name}, {village} నుండి — మీ నియోజకవర్గంలోని ఒక రైతుని. పత్తి ధరల అస్థిరత, ఇన్‌పుట్ సబ్సిడీ ఆలస్యం, మెరుగైన నీటిపారుదల అవసరం వంటి సమస్యలపై రాస్తున్నాను. ఈ సీజన్‌లో చాలా మంది రైతులు ఇబ్బంది పడుతున్నారు.\n\nచర్చించడానికి సమావేశం వినయంగా కోరుతున్నాను.\n\nధన్యవాదాలు,\n{name}',
+    health: 'గౌరవనీయులైన శ్రీ కృష్ణ దేవరాయలు గారికి,\n\nనేను {name}, {village} నుండి. PHC లో సిబ్బంది కొరత, అంబులెన్స్ ఆలస్యం, నిపుణుల వైద్యుల లేమి — ఈ ఆరోగ్య సమస్యలను మీ దృష్టికి తీసుకురావాలనుకుంటున్నాను.\n\nపరిష్కారాల కోసం సమావేశం కోరుతున్నాను.\n\nధన్యవాదాలు,\n{name}',
+    roads: 'గౌరవనీయులైన శ్రీ కృష్ణ దేవరాయలు గారికి,\n\nనేను {name}, {village} నుండి. మా గ్రామాన్ని పట్టణానికి కలిపే రోడ్లు దారుణంగా ఉన్నాయి — గుంతలు, విరిగిన కల్వర్ట్‌లు, దీపాలు లేవు. పిల్లలు, రోగుల ప్రయాణం ప్రమాదకరం.\n\nమరమ్మత్తులపై సమావేశం కోరుతున్నాను.\n\nధన్యవాదాలు,\n{name}',
+    education: 'గౌరవనీయులైన శ్రీ కృష్ణ దేవరాయలు గారికి,\n\nనేను {name}, {village} నుండి. మా ప్రభుత్వ పాఠశాలకు ఉపాధ్యాయుల కొరత, విరిగిన గదులు, బాలికలకు టాయిలెట్లు లేవు, ఇంటర్నెట్ లేదు.\n\nవిద్యా సౌకర్యాలపై సమావేశం కోరుతున్నాను.\n\nధన్యవాదాలు,\n{name}',
+    women: 'గౌరవనీయులైన శ్రీ కృష్ణ దేవరాయలు గారికి,\n\nనేను {name}, {village} నుండి — మహిళల తరపున రాస్తున్నాను. మహిళా సాధికారతకు మీ మద్దతు కోరుతున్నాము — నైపుణ్య శిక్షణ, SHG రుణం, భద్రత, ప్రసూతి సౌకర్యాలు.\n\nసమావేశం వినయంగా కోరుతున్నాను.\n\nధన్యవాదాలు,\n{name}',
+  },
+};
+
+function regenerateMeetingMessage() {
+  const cat = State.meetingCategory || 'agriculture';
+  const bank = (MEETING_TEMPLATES[State.lang] || MEETING_TEMPLATES.en);
+  const tpl = bank[cat] || bank.agriculture;
+  const name = ($('meetName') && $('meetName').value || '').trim() || (State.lang === 'te' ? '[మీ పేరు]' : '[Your Name]');
+  const village = ($('meetVillage') && $('meetVillage').value || '').trim() || (State.lang === 'te' ? '[గ్రామం]' : '[Village]');
+  const msg = tpl.replace(/\{name\}/g, name).replace(/\{village\}/g, village);
+  const box = $('meetMsg'); if (box) box.value = msg;
+}
+
+function bindMeeting() {
+  $$('#meetingChips .chip').forEach(chip => {
+    on(chip, 'click', () => {
+      $$('#meetingChips .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      State.meetingCategory = chip.getAttribute('data-mcat') || 'agriculture';
+      regenerateMeetingMessage();
+    });
+  });
+  on($('meetName'), 'blur', regenerateMeetingMessage);
+  on($('meetVillage'), 'blur', regenerateMeetingMessage);
+  on($('btnMeetRegenerate'), 'click', () => { regenerateMeetingMessage(); toast(State.lang === 'te' ? 'మళ్లీ సృష్టించబడింది' : 'Regenerated.'); });
+  on($('btnMeetMic'), 'click', () => startMicFor('meet'));
+  on($('btnMeetSubmit'), 'click', () => {
+    const msg = ($('meetMsg') && $('meetMsg').value || '').trim();
+    if (msg.length < 20) { toast(State.lang === 'te' ? 'దయచేసి సందేశం రాయండి' : 'Please write your message.'); return; }
+    const success = $('meetSuccess');
+    if (success) {
+      success.innerHTML = '✅ ' + (State.lang === 'te' ? 'మీ అభ్యర్థన క్యూలోకి చేర్చబడింది (డెమో).' : 'Your request has been queued (demo).');
+      success.classList.add('show');
+      setTimeout(() => success.classList.remove('show'), 6000);
+    }
+    toast(State.lang === 'te' ? 'సమర్పించబడింది!' : 'Submitted!');
+  });
+}
+
+/* ==================== MP ==================== */
+const MP_ACTIVITY = [
+  { cat: 'agri', badge: { en: 'Agriculture', te: 'వ్యవసాయం' },
+    title: { en: 'Raised cotton MSP concerns in Lok Sabha', te: 'లోక్ సభలో పత్తి MSP సమస్యలు లేవనెత్తారు' },
+    desc: { en: 'Highlighted distress of Palnadu cotton farmers and demanded immediate procurement at MSP.', te: 'పల్నాడు పత్తి రైతుల కష్టాలను హైలైట్ చేసి MSP సేకరణ కోరారు.' },
+    date: 'Mar 2026' },
+  { cat: 'women', badge: { en: 'Women Empowerment', te: 'మహిళా సాధికారత' },
+    title: { en: 'Questioned ministry on SHG credit linkage delays', te: 'SHG రుణ లింకేజ్ ఆలస్యంపై ప్రశ్నించారు' },
+    desc: { en: 'Submitted unstarred question seeking data on pending SHG loans in AP.', te: 'AP లో పెండింగ్ SHG రుణాలపై ప్రశ్న సమర్పించారు.' },
+    date: 'Feb 2026' },
+  { cat: 'agri', badge: { en: 'Agriculture', te: 'వ్యవసాయం' },
+    title: { en: 'Demanded pulses procurement centre for Narasaraopet', te: 'నరసరావుపేటకు పప్పు సేకరణ కేంద్రం డిమాండ్' },
+    desc: { en: 'Raised demand during Zero Hour for a NAFED procurement centre.', te: 'జీరో అవర్‌లో NAFED కేంద్రం కోసం డిమాండ్.' },
+    date: 'Feb 2026' },
+  { cat: 'infra', badge: { en: 'Infrastructure', te: 'మౌలిక వసతులు' },
+    title: { en: 'Pushed for NH-544D widening', te: 'NH-544D విస్తరణ కోసం ఒత్తిడి' },
+    desc: { en: 'Met Minister of Road Transport for four-laning of NH-544D through Palnadu.', te: 'పల్నాడు మీదుగా NH-544D నాలుగు వరుసల కోసం మంత్రిని కలిశారు.' },
+    date: 'Jan 2026' },
+  { cat: 'women', badge: { en: 'Women Empowerment', te: 'మహిళా సాధికారత' },
+    title: { en: 'Supported private member bill on women safety', te: 'మహిళా భద్రత బిల్‌కు మద్దతు' },
+    desc: { en: 'Voted in favour of stricter penalties for workplace harassment.', te: 'కార్యాలయ వేధింపులకు కఠిన శిక్షలకు ఓటు వేశారు.' },
+    date: 'Dec 2025' },
+];
+
+function renderActivity() {
+  const list = $('activityList'); if (!list) return;
+  list.innerHTML = '';
+  MP_ACTIVITY.forEach(a => {
+    const card = document.createElement('div');
+    card.className = 'activity-card';
+    card.innerHTML =
+      '<span class="activity-badge ' + a.cat + '">' + escapeHTML(schText(a.badge)) + '</span>' +
+      '<div class="activity-title">' + escapeHTML(schText(a.title)) + '</div>' +
+      '<div class="activity-desc">' + escapeHTML(schText(a.desc)) + '</div>' +
+      '<div class="activity-date">' + escapeHTML(a.date) + '</div>';
+    list.appendChild(card);
+  });
+}
+
+async function loadMPNews() {
+  const list = $('mpNewsList'); if (!list) return;
+  list.innerHTML = '<div class="news-loading">' + escapeHTML(t('mp.newsLoading')) + '</div>';
+  try {
+    const data = await fetchJSON('https://api.rss2json.com/v1/api.json?rss_url=' +
+      encodeURIComponent('https://news.google.com/rss/search?q=%22Krishna+Devarayalu%22+MP&hl=en-IN&gl=IN&ceid=IN:en'));
+    if (!data || data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) throw new Error('Empty');
+    renderNewsList(list, data.items.slice(0, 10).map(it => ({
+      title: it.title || 'Untitled', link: it.link || '#',
+      source: (data.feed && data.feed.title) || 'News',
+      desc: stripHTML(it.description || '').slice(0, 140),
+      date: it.pubDate || '',
+    })));
+  } catch (err) {
+    console.warn('[mpnews]', err.message);
+    list.innerHTML = '';
+    const banner = document.createElement('div');
+    banner.className = 'news-error';
+    banner.textContent = State.lang === 'te' ? 'లైవ్ MP వార్తలు అందుబాటులో లేవు — డెమో.' : 'Live MP news unavailable — showing demo.';
+    list.appendChild(banner);
+    renderNewsList(list, [
+      { title: 'MP presents farmer memorandum in Delhi', source: 'Demo · MP Update', link: '#', desc: 'Met Union Agriculture Minister with delegation of Palnadu farmers.', date: '' },
+      { title: 'Inaugurates skill training centre for women', source: 'Demo · MP Update', link: '#', desc: 'New centre to train 500 women annually.', date: '' },
+    ], true);
+  }
+}
+
+/* ==================== MARKETPLACE ==================== */
+const MARKET_DEMO_SELL = [
+  { crop:{en:'Cotton',te:'పత్తి'}, qty: 25, price: 7200, loc:'Narasaraopet', phone:'9876543210', who:{en:'Ramesh, farmer',te:'రమేష్, రైతు'}, ico:'🌱' },
+  { crop:{en:'Paddy (BPT-5204)',te:'వరి (BPT-5204)'}, qty: 80, price: 2200, loc:'Chilakaluripet', phone:'9876512345', who:{en:'Lakshmi, farmer',te:'లక్ష్మి, రైతు'}, ico:'🌾' },
+  { crop:{en:'Red Chilli (Teja)',te:'ఎర్ర మిర్చి (తేజ)'}, qty: 12, price: 18500, loc:'Vinukonda', phone:'9876598765', who:{en:'Suresh, farmer',te:'సురేష్, రైతు'}, ico:'🌶️' },
+  { crop:{en:'Bengal Gram',te:'శనగలు'}, qty: 40, price: 6400, loc:'Sattenapalle', phone:'9876511223', who:{en:'Anita, farmer',te:'అనిత, రైతు'}, ico:'🫘' },
+];
+const MARKET_DEMO_BUY = [
+  { crop:{en:'Turmeric',te:'పసుపు'}, qty: 50, price: 13500, loc:'Guntur', phone:'9876544455', who:{en:'Krishna Traders',te:'కృష్ణ ట్రేడర్స్'}, ico:'🟡' },
+  { crop:{en:'Maize',te:'మొక్కజొన్న'}, qty: 200, price: 2350, loc:'Macherla', phone:'9876522334', who:{en:'Sri Sai Agro',te:'శ్రీ సాయి అగ్రో'}, ico:'🌽' },
+  { crop:{en:'Groundnut',te:'వేరుశెనగ'}, qty: 100, price: 6800, loc:'Narasaraopet', phone:'9876533445', who:{en:'AP Oils Mill',te:'AP ఆయిల్స్ మిల్'}, ico:'🥜' },
+];
+
+let userListings = { sell: [], buy: [] };
+try {
+  const stored = localStorage.getItem('pv_market');
+  if (stored) userListings = JSON.parse(stored);
+} catch (_) {}
+
+function saveListings() {
+  try { localStorage.setItem('pv_market', JSON.stringify(userListings)); } catch (_) {}
+}
+
+function renderMarket() {
+  const sellList = $('sellList'), buyList = $('buyList');
+  if (sellList) {
+    sellList.innerHTML = '';
+    const allSell = userListings.sell.concat(MARKET_DEMO_SELL);
+    allSell.forEach(item => sellList.appendChild(buildMarketCard(item, 'sell')));
+  }
+  if (buyList) {
+    buyList.innerHTML = '';
+    const allBuy = userListings.buy.concat(MARKET_DEMO_BUY);
+    allBuy.forEach(item => buyList.appendChild(buildMarketCard(item, 'buy')));
+  }
+}
+
+function buildMarketCard(item, kind) {
+  const card = document.createElement('div');
+  card.className = 'market-card';
+  const cropName = schText(item.crop) || item.crop || '';
+  const who = schText(item.who) || item.who || '';
+  const tagText = kind === 'sell' ? (State.lang === 'te' ? 'అమ్మకం' : 'SELL') : (State.lang === 'te' ? 'కొనుగోలు' : 'BUY');
+  const tagClass = kind === 'sell' ? '' : 'buy';
+  card.innerHTML =
+    '<div class="market-icon">' + (item.ico || '🌾') + '</div>' +
+    '<div class="market-info">' +
+      '<div class="market-name">' + escapeHTML(cropName) + ' <span class="market-tag ' + tagClass + '">' + escapeHTML(tagText) + '</span></div>' +
+      '<div class="market-meta">' + escapeHTML(who) + ' · ' + escapeHTML(item.loc) + '</div>' +
+      '<div class="market-meta">' + (State.lang === 'te' ? 'పరిమాణం: ' : 'Qty: ') + escapeHTML(String(item.qty)) + ' ' + (State.lang === 'te' ? 'క్వింటాళ్ళు' : 'quintals') + '</div>' +
+      '<div class="market-price">₹' + Number(item.price).toLocaleString('en-IN') + ' / ' + (State.lang === 'te' ? 'క్వింటాల్' : 'quintal') + '</div>' +
+    '</div>' +
+    '<div class="market-actions"><a class="market-call" href="tel:' + escapeHTML(item.phone) + '">📞 ' + (State.lang === 'te' ? 'కాల్' : 'Call') + '</a></div>';
+  return card;
+}
+
+function openMarketModal(kind) {
+  const m = $('marketModal'); if (!m) return;
+  const title = $('marketModalTitle');
+  if (title) title.textContent = kind === 'sell'
+    ? (State.lang === 'te' ? 'అమ్మకానికి జోడించండి' : 'Add Crop for Sale')
+    : (State.lang === 'te' ? 'కొనుగోలు అభ్యర్థన' : 'Post Buy Request');
+  // Clear fields
+  ['mktCrop','mktQty','mktPrice','mktLoc','mktPhone'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+  m.setAttribute('data-kind', kind);
+  m.classList.add('show');
+}
+
+function closeMarketModal() { const m = $('marketModal'); if (m) m.classList.remove('show'); }
+
+function bindMarket() {
+  on($('btnAddSell'), 'click', () => openMarketModal('sell'));
+  on($('btnAddBuy'), 'click', () => openMarketModal('buy'));
+  on($('btnCloseMarket'), 'click', closeMarketModal);
+  on($('marketModal'), 'click', (e) => { if (e.target && e.target.id === 'marketModal') closeMarketModal(); });
+  on($('btnSubmitListing'), 'click', () => {
+    const crop = ($('mktCrop') && $('mktCrop').value || '').trim();
+    const qty = parseInt(($('mktQty') && $('mktQty').value || '0'), 10);
+    const price = parseInt(($('mktPrice') && $('mktPrice').value || '0'), 10);
+    const loc = ($('mktLoc') && $('mktLoc').value || '').trim();
+    const phone = ($('mktPhone') && $('mktPhone').value || '').trim();
+    if (!crop || !qty || !price || !loc || !phone) {
+      toast(State.lang === 'te' ? 'అన్ని వివరాలు పూర్తి చేయండి' : 'Please fill all fields.');
+      return;
+    }
+    if (!/^[0-9]{10}$/.test(phone)) {
+      toast(State.lang === 'te' ? '10-అంకెల ఫోన్ నంబర్ ఇవ్వండి' : 'Enter a 10-digit phone number.');
+      return;
+    }
+    const m = $('marketModal');
+    const kind = m ? (m.getAttribute('data-kind') || 'sell') : 'sell';
+    const item = { crop, qty, price, loc, phone, who: (State.lang === 'te' ? 'మీరు' : 'You'), ico: kind === 'sell' ? '🌱' : '🛒' };
+    userListings[kind].unshift(item);
+    saveListings();
+    renderMarket();
+    closeMarketModal();
+    toast(State.lang === 'te' ? 'జాబితా చేర్చబడింది!' : 'Listing added!');
+  });
+}
+
+/* ==================== AI ASSISTANT (FIXED) ==================== */
+function initAI() {
+  const label = $('aiModeLabel');
+  if (State.GEMINI_KEY && State.GEMINI_KEY.length > 20) {
+    State.aiMode = 'real';
+    if (label) label.textContent = State.lang === 'te' ? 'Gemini ద్వారా · వాయిస్ ఎనేబుల్' : 'Powered by Gemini · Voice enabled';
+  } else {
+    State.aiMode = 'demo';
+    if (label) label.textContent = 'Demo AI (No backend)';
+  }
+  pushMsg('ai', State.lang === 'te'
+    ? 'నమస్తే 🙏 నేను మీ పల్నాడు AI సహాయకుడిని. పంటలు, పురుగుమందులు, పథకాలు లేదా ఆరోగ్యం గురించి తెలుగులో అడగండి.'
+    : 'Namaste 🙏 I am your Palnadu AI assistant. Ask me about crops, pesticides, schemes or health — in English or Telugu. Tap the mic to speak.'
+  );
+  const hint = $('voiceHint');
+  if (hint) {
+    const bits = [];
+    if (!State.recogSupported) bits.push(State.lang === 'te' ? 'వాయిస్ ఇన్‌పుట్ మద్దతు లేదు.' : 'Speech-to-text not supported.');
+    if (!State.speechSupported) bits.push(State.lang === 'te' ? 'వాయిస్ అవుట్‌పుట్ మద్దతు లేదు.' : 'Text-to-speech not supported.');
+    hint.textContent = bits.join(' ');
+  }
+}
+
+function pushMsg(role, text, opts) {
+  const chat = $('chat'); if (!chat) return null;
+  const el = document.createElement('div');
+  el.className = 'msg ' + (role === 'me' ? 'me' : role === 'sys' ? 'sys' : role === 'err' ? 'err' : 'ai');
+  if (opts && opts.typing) el.classList.add('typing');
+  // Use textContent for safety
+  el.textContent = text;
+  // Add a small "speak" button to AI replies (only if TTS supported and not typing)
+  if (role === 'ai' && !(opts && opts.typing) && State.speechSupported) {
+    const btn = document.createElement('button');
+    btn.className = 'speak-btn';
+    btn.textContent = State.lang === 'te' ? '🔊 వినండి' : '🔊 Speak';
+    btn.addEventListener('click', () => speak(text, true));
+    el.appendChild(document.createElement('br'));
+    el.appendChild(btn);
+  }
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
+  if (role !== 'sys' && role !== 'err') State.chatHistory.push({ role: role === 'me' ? 'user' : 'model', text: text });
+  return el;
+}
+
+async function sendChat() {
+  State.userInteracted = true; // unlocks TTS on iOS/Chrome mobile
+  const input = $('chatInput'); if (!input) return;
+  const text = (input.value || '').trim();
+  if (!text) return;
+  input.value = '';
+
+  pushMsg('me', text);
+  const typing = pushMsg('ai', State.lang === 'te' ? 'ఆలోచిస్తున్నా…' : 'Thinking…', { typing: true });
+
+  try {
+    let reply;
+    if (State.aiMode === 'real') reply = await geminiReply(text);
+    else reply = demoReply(text);
+    if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+    pushMsg('ai', reply);
+    speak(reply);
+  } catch (err) {
+    console.error('[ai]', err);
+    if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+    pushMsg('err', '⚠ ' + (State.lang === 'te' ? 'AI లోపం: ' : 'AI error: ') + (err.message || 'unknown'));
+    const fallback = demoReply(text);
+    pushMsg('ai', fallback);
+    speak(fallback);
+  }
+}
+
+async function geminiReply(userText) {
+  // Force language in system prompt — don't trust the model to detect
+  const langInstruction = State.lang === 'te'
+    ? 'IMPORTANT: You MUST reply ONLY in Telugu language (తెలుగు భాష). Never use English. Use Telugu script.'
+    : 'IMPORTANT: Reply in English unless the user writes in Telugu. Keep responses short and clear.';
+
+  const system =
+    'You are Palnadu Voice, a helpful AI assistant for farmers and citizens of Palnadu district, Andhra Pradesh, India. ' +
+    langInstruction + ' ' +
+    'Keep answers short (3-5 sentences), practical and kind. ' +
+    'For pesticides or medicines, always add a safety caveat and recommend consulting the local agriculture officer (MAO) or doctor.';
+
+  const contents = [];
+  // History excluding the current message (which we're about to add)
+  const history = State.chatHistory.slice(-8, -1);
+  history.forEach(h => contents.push({ role: h.role, parts: [{ text: h.text }] }));
+  contents.push({ role: 'user', parts: [{ text: userText }] });
+
+  const body = {
+    systemInstruction: { parts: [{ text: system }] },
+    contents: contents,
+    generationConfig: { temperature: 0.7, maxOutputTokens: 600 },
+  };
+
+  // If we already found a working model, use it. Otherwise try the list.
+  const modelsToTry = State.workingModel ? [State.workingModel] : State.GEMINI_MODELS.slice();
+  let lastErr = null;
+
+  for (const model of modelsToTry) {
+    try {
+      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+        model + ':generateContent?key=' + encodeURIComponent(State.GEMINI_KEY);
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 25000);
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(model + ' returned ' + res.status + ': ' + errText.slice(0, 200));
+      }
+      const data = await res.json();
+      const cand = data && data.candidates && data.candidates[0];
+      if (!cand) throw new Error('No candidates in response');
+      // Block reason check
+      if (data.promptFeedback && data.promptFeedback.blockReason) {
+        throw new Error('Blocked: ' + data.promptFeedback.blockReason);
+      }
+      const parts = cand.content && cand.content.parts;
+      const text = parts && parts.map(p => p.text || '').join('').trim();
+      if (!text) throw new Error('Empty response from ' + model);
+
+      State.workingModel = model;
+      console.log('[ai] using model:', model);
+      return text;
+    } catch (e) {
+      console.warn('[ai] ' + model + ' failed:', e.message);
+      lastErr = e;
+      State.workingModel = null; // retry list next time too
+    }
+  }
+  throw lastErr || new Error('All models failed');
+}
+
+function demoReply(q) {
+  const t = q.toLowerCase();
+  const isTe = State.lang === 'te' || /[\u0C00-\u0C7F]/.test(q);
+  const rules = [
+    { match:['hello','hi ','namaste','నమస్తే'], en:'Namaste! How can I help with farming, weather, or schemes?', te:'నమస్తే! వ్యవసాయం, వాతావరణం, పథకాల గురించి ఏం కావాలి?' },
+    { match:['weather','వాతావరణం'], en:'Check the Weather tab for live conditions in Narasaraopet.', te:'వాతావరణ ట్యాబ్‌లో నరసరావుపేట లైవ్ వివరాలు చూడండి.' },
+    { match:['paddy','rice','వరి'], en:'For paddy: keep 2–5 cm water during tillering. Watch for stem borer in kharif. Consult MAO before spraying.', te:'వరి: పిలకలు రాగా 2–5 సెంమీ నీరు ఉంచండి. ఖరీఫ్‌లో కాండం తొలచు పురుగు గమనించండి. స్ప్రే ముందు MAO ని సంప్రదించండి.' },
+    { match:['cotton','పత్తి'], en:'Cotton: monitor pink bollworm with pheromone traps. 90×60cm spacing. Always wear mask.', te:'పత్తి: ఫెరోమోన్ ట్రాప్‌లతో పింక్ బోల్‌వార్మ్ గమనించండి. 90×60సెంమీ దూరం. మాస్క్ ధరించండి.' },
+    { match:['chilli','mirchi','మిర్చి'], en:'Chilli: thrips and mites are main threats. Use yellow sticky traps. Consult MAO before chemical spray.', te:'మిర్చి: థ్రిప్స్, పురుగులు ప్రధాన సమస్యలు. పసుపు ట్రాప్‌లు వాడండి. స్ప్రే ముందు MAO ని సంప్రదించండి.' },
+    { match:['pesticide','spray','పురుగు'], en:'Safety: gloves + mask, evening spray, never in rain, bathe within 30 mins, do not eat while spraying.', te:'భద్రత: గ్లౌజులు, మాస్క్, సాయంత్రం స్ప్రే, వర్షంలో వద్దు, 30 నిమి. లో స్నానం, తింటూ స్ప్రే చేయవద్దు.' },
+    { match:['fertiliser','fertilizer','ఎరువు'], en:'Get a free Soil Health Card first — it shows exact NPK needs. Blind fertilising wastes money.', te:'ముందు ఉచిత Soil Health Card తీసుకోండి — ఖచ్చితమైన NPK అవసరాలు చూపుతుంది. గుడ్డిగా ఎరువు వేయడం వృథా.' },
+    { match:['pm-kisan','pm kisan','kisan samman'], en:'PM-KISAN: ₹6,000/year to landholding farmer families. Apply at pmkisan.gov.in. Check Schemes tab.', te:'PM-KISAN: భూమి ఉన్న రైతు కుటుంబాలకు ₹6,000/సం. pmkisan.gov.in లో దరఖాస్తు. Schemes ట్యాబ్ చూడండి.' },
+    { match:['rythu','bharosa'], en:'Rythu Bharosa is the AP state top-up. Verify enrolment at your village secretariat.', te:'రైతు భరోసా AP రాష్ట్ర టాప్-అప్. గ్రామ సచివాలయంలో నమోదు తనిఖీ చేయండి.' },
+    { match:['kcc','loan','credit'], en:'Kisan Credit Card: subsidised crop loans (~4% after rebate). Apply at any PSB branch.', te:'KCC: సబ్సిడీ పంట రుణాలు (~4% రాయితీ తర్వాత). ఏ PSB బ్రాంచ్‌లోనైనా దరఖాస్తు.' },
+    { match:['insurance','fasal','bima'], en:'PMFBY covers crop loss from rain, drought, pests. Enrol via your bank before cut-off.', te:'PMFBY వర్షం, కరువు, పురుగుల వల్ల పంట నష్టాలు కవర్. కట్-ఆఫ్ ముందు బ్యాంకు ద్వారా నమోదు.' },
+    { match:['health','doctor','ఆరోగ్యం'], en:'Free BP & diabetes checks monthly at PHC. See Health tab for hospitals and emergency numbers.', te:'PHC వద్ద నెలవారీ ఉచిత BP & షుగర్ పరీక్ష. ఆసుపత్రులు, అత్యవసర నంబర్ల కోసం Health ట్యాబ్.' },
+    { match:['millet','ragi','జొన్న','సజ్జ'], en:'Millets like ragi, jowar, foxtail are excellent — low GI, high fibre. Replace rice 3–4 times weekly.', te:'రాగి, జొన్న, కొర్రలు చాలా మంచివి — తక్కువ GI, ఎక్కువ ఫైబర్. వారానికి 3–4 సార్లు అన్నం బదులు తినండి.' },
+    { match:['mp','parliament','devarayalu'], en:'Your MP is Shri Krishna Devarayalu (TDP), Narasaraopet. Check the MP tab for activity.', te:'మీ MP శ్రీ కృష్ణ దేవరాయలు (TDP), నరసరావుపేట. కార్యక్రమాల కోసం MP ట్యాబ్ చూడండి.' },
+    { match:['meeting','meet mp'], en:'Tap the Meeting tab to generate a formal request to your MP.', te:'MP కి అధికారిక అభ్యర్థన కోసం Meeting ట్యాబ్ నొక్కండి.' },
+    { match:['market','sell','buy','అమ్మ','కొన'], en:'Tap the Market tab to buy or sell crops directly with other farmers in Palnadu.', te:'పల్నాడు రైతులతో నేరుగా పంటలు కొనడానికి/అమ్మడానికి Market ట్యాబ్ నొక్కండి.' },
+  ];
+  for (const r of rules) {
+    if (r.match.some(m => t.indexOf(m) !== -1)) return isTe ? r.te : r.en;
+  }
+  return isTe
+    ? 'క్షమించండి, దాని గురించి ఇంకా తెలియదు. పంటలు (వరి, పత్తి, మిర్చి), పురుగుమందులు, వాతావరణం, ఆరోగ్యం లేదా పథకాల (PM-KISAN, KCC) గురించి అడగండి.'
+    : "I'm not sure yet. Try asking about crops (paddy, cotton, chilli), pesticides, weather, health, or schemes like PM-KISAN, KCC.";
+}
+
+function bindChat() {
+  on($('btnSend'), 'click', sendChat);
+  on($('chatInput'), 'keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat(); } });
+  on($('btnClearChat'), 'click', () => {
+    const chat = $('chat'); if (!chat) return;
+    chat.innerHTML = ''; State.chatHistory = [];
+    pushMsg('sys', State.lang === 'te' ? 'చాట్ క్లియర్.' : 'Chat cleared.');
+    pushMsg('ai', State.lang === 'te' ? 'మళ్లీ మొదలుపెడదాం. ఏం కావాలి?' : "Let's start fresh. What would you like to know?");
+  });
+  on($('btnMic'), 'click', () => { State.userInteracted = true; startMicFor('chat'); });
+}
+
+/* ==================== VOICE (FIXED) ==================== */
+function loadVoices() {
+  if (!State.speechSupported) return;
+  try {
+    const v = window.speechSynthesis.getVoices();
+    if (v && v.length) {
+      State.loadedVoices = v;
+      State.voicesReady = true;
+    }
+  } catch (_) {}
+}
+
+function findBestVoice(lang) {
+  if (!State.loadedVoices || !State.loadedVoices.length) loadVoices();
+  if (!State.loadedVoices.length) return null;
+  const target = lang.toLowerCase();
+  // Exact match first
+  let v = State.loadedVoices.find(x => x.lang && x.lang.toLowerCase() === target);
+  if (v) return v;
+  // Prefix match (te-IN matches te)
+  const prefix = target.split('-')[0];
+  v = State.loadedVoices.find(x => x.lang && x.lang.toLowerCase().indexOf(prefix) === 0);
+  if (v) return v;
+  // Hindi as fallback for Telugu (often available, similar pronunciation)
+  if (prefix === 'te') {
+    v = State.loadedVoices.find(x => x.lang && x.lang.toLowerCase().indexOf('hi') === 0);
+    if (v) return v;
+  }
+  return null;
+}
+
+function speak(text, force) {
+  if (!State.speechSupported || !text) return;
+  if (!State.userInteracted && !force) {
+    // First speak attempt before any user gesture often fails silently on mobile
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const hasTelugu = /[\u0C00-\u0C7F]/.test(text);
+    const lang = hasTelugu ? 'te-IN' : 'en-IN';
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = 0.95;
+    u.pitch = 1.0;
+    u.volume = 1.0;
+    const voice = findBestVoice(lang);
+    if (voice) u.voice = voice;
+    u.onerror = (e) => console.warn('[tts]', e.error || e);
+    // Some browsers need a tiny delay after cancel
+    setTimeout(() => {
+      try { window.speechSynthesis.speak(u); } catch (e) { console.warn('[tts speak]', e); }
+    }, 50);
+  } catch (err) {
+    console.warn('[tts]', err);
+  }
+}
+
+function startMicFor(target) {
+  if (!State.recogSupported) {
+    toast(State.lang === 'te' ? 'ఈ బ్రౌజర్‌లో వాయిస్ మద్దతు లేదు.' : 'Voice input not supported in this browser.');
+    return;
+  }
+  if (State.recognizing) {
+    try { State.recognition && State.recognition.stop(); } catch (_) {}
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Voice not supported.'); return; }
+  try {
+    const r = new SR();
+    r.lang = State.lang === 'te' ? 'te-IN' : 'en-IN';
+    r.interimResults = false;
+    r.maxAlternatives = 1;
+    r.continuous = false;
+    const micBtn = target === 'chat' ? $('btnMic') : $('btnMeetMic');
+    const hintEl = target === 'chat' ? $('voiceHint') : $('meetMicHint');
+    r.onstart = () => {
+      State.recognizing = true; State.recognizingTarget = target;
+      if (micBtn) micBtn.classList.add('active');
+      if (hintEl) hintEl.textContent = State.lang === 'te' ? '🎙 వింటున్నాను…' : '🎙 Listening…';
+    };
+    r.onerror = (e) => {
+      console.warn('[recog]', e.error);
+      if (hintEl) hintEl.textContent = (State.lang === 'te' ? 'మైక్ లోపం: ' : 'Mic error: ') + (e.error || 'unknown');
+      if (e.error === 'not-allowed') toast(State.lang === 'te' ? 'మైక్రోఫోన్ అనుమతి అవసరం' : 'Microphone permission required.');
+    };
+    r.onend = () => {
+      State.recognizing = false;
+      if (micBtn) micBtn.classList.remove('active');
+      setTimeout(() => {
+        if (hintEl && (hintEl.textContent.indexOf('Listening') !== -1 || hintEl.textContent.indexOf('వింటున్నా') !== -1)) {
+          hintEl.textContent = target === 'meet'
+            ? (State.lang === 'te' ? 'డిక్టేట్ చేయడానికి మైక్ నొక్కండి' : 'Tap mic to dictate')
+            : '';
+        }
+      }, 800);
+    };
+    r.onresult = (e) => {
+      const transcript = e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript;
+      if (!transcript) return;
+      if (target === 'chat') {
+        const input = $('chatInput'); if (input) input.value = transcript;
+        sendChat();
+      } else if (target === 'meet') {
+        const box = $('meetMsg');
+        if (box) {
+          const existing = (box.value || '').trim();
+          box.value = (existing ? existing + '\n\n' : '') + transcript;
+        }
+        toast(State.lang === 'te' ? 'వాయిస్ జోడించబడింది' : 'Voice added.');
+      }
+    };
+    State.recognition = r;
+    r.start();
+  } catch (err) {
+    console.error('[mic]', err);
+    toast('Could not start microphone.');
+  }
+}
+
+/* ==================== BOOT ==================== */
+function boot() {
+  try {
+    try { const saved = localStorage.getItem('pv_lang'); if (saved === 'te' || saved === 'en') State.lang = saved; } catch (_) {}
+
+    bindNavigation();
+    bindWeather();
+    bindNews();
+    bindSchemes();
+    bindMeeting();
+    bindMarket();
+    bindChat();
+    bindSubtabs('healthTabs', 'sub-');
+    bindSubtabs('mpTabs', 'sub-');
+    bindSubtabs('marketTabs', 'sub-');
+
+    applyI18n();
+    animateCounters();
+
+    // Track first user interaction (unlocks TTS on mobile)
+    const unlockTTS = () => { State.userInteracted = true; document.removeEventListener('touchstart', unlockTTS); document.removeEventListener('click', unlockTTS); };
+    document.addEventListener('touchstart', unlockTTS, { passive: true });
+    document.addEventListener('click', unlockTTS, { passive: true });
+
+    // Load voices (some browsers fire async)
+    if (State.speechSupported) {
+      loadVoices();
+      if (typeof speechSynthesis.onvoiceschanged !== 'undefined') {
+        speechSynthesis.onvoiceschanged = loadVoices;
+      }
+      // Retry a few times — voices can take a moment
+      setTimeout(loadVoices, 300);
+      setTimeout(loadVoices, 1000);
+      setTimeout(loadVoices, 2500);
+    }
+  } catch (err) {
+    console.error('[boot]', err);
+    toast('App failed to start — please refresh.');
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+
+</script>
+</body>
+</html>
